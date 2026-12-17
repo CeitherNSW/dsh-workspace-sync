@@ -44,8 +44,16 @@ window.__ModuleLoader__.load({
         'panel.changed': 'Changed',
         'panel.removed': 'Removed',
         'panel.recent': 'Recent runs',
-        'panel.notConfigured':
-          'No git remote is configured yet. Open Settings → Workspace sync and add one to start syncing.',
+        'panel.ok': "ok",
+        'panel.failed': "failed",
+        'panel.noRuns': "No sync has run yet.",
+        'settings.saving': "Saving…",
+        'error.unconfigured': "No git remote is configured. Fill in the remote and token below, then Save.",
+        'error.disabled': "Sync is turned off. Enable it below to start syncing.",
+        'error.hintToken': "Check the access token: it needs Contents read and write on that repository.",
+        'error.hintRemote': "Check the remote URL and that the repository exists and is reachable.",
+        'error.hintNetwork': "Check the network connection, then press Sync now again.",
+        'panel.notConfigured': 'Fill in the repository details below to start syncing.',
         'panel.routeUnavailable':
           'The Host half is not reachable from this page. Reopen the app or check that the plugin is enabled.',
         'status.idle': 'Idle',
@@ -89,7 +97,16 @@ window.__ModuleLoader__.load({
         'panel.changed': '变更',
         'panel.removed': '删除',
         'panel.recent': '最近记录',
-        'panel.notConfigured': '尚未配置 git 远端。打开「设置 → 工作区同步」填写后即可开始同步。',
+        'panel.ok': "成功",
+        'panel.failed': "失败",
+        'panel.noRuns': "尚未执行过同步。",
+        'settings.saving': "保存中…",
+        'error.unconfigured': "尚未配置 git 远端。请在下方填写远端地址与令牌后点击保存。",
+        'error.disabled': "同步已关闭，请在下方启用后再试。",
+        'error.hintToken': "请检查访问令牌：需要该仓库的「内容 读写」权限。",
+        'error.hintRemote': "请检查远端地址，并确认该仓库存在且可访问。",
+        'error.hintNetwork': "请检查网络连接，然后再次点击「立即同步」。",
+        'panel.notConfigured': '请在下方填写仓库信息后开始同步。',
         'panel.routeUnavailable': '当前页面无法访问主进程，请重新打开应用或确认插件已启用。',
         'status.idle': '空闲',
         'status.scanning': '扫描中',
@@ -115,27 +132,74 @@ window.__ModuleLoader__.load({
 
     const NS = 'dshWorkspaceSync'
 
-    function detectLocale(ctx) {
+    /**
+     * Resolve the active locale id from a `LocaleSnapshot`.
+     *
+     * The live snapshot shape is `{ active, locales, revision }`; the extra
+     * fields are tolerated so a snapshot change cannot silently pin English.
+     */
+    function activeLocaleId(ctx) {
       try {
-        const snapshot = ctx.locale?.getLocale?.()
-        const id = String(snapshot?.locale ?? snapshot?.id ?? snapshot?.language ?? '')
-        if (id.toLowerCase().startsWith('zh')) return 'zh'
+        const snapshot = ctx.locale?.getLocale?.() ?? ctx.locale?.getSnapshot?.()
+        const raw =
+          snapshot?.active ??
+          snapshot?.locale ??
+          snapshot?.id ??
+          snapshot?.language ??
+          ''
+        // `active` may be an id string or a descriptor object.
+        const id = typeof raw === 'object' && raw !== null ? (raw.id ?? raw.locale ?? '') : raw
+        return String(id)
       } catch {
-        /* fall through to English */
+        return ''
       }
-      return 'en'
     }
 
+    /**
+     * Build the translate function.
+     *
+     * The dictionary is keyed by the locale service, and the returned `t` reads
+     * the *current* locale on every call, so a runtime locale switch re-renders
+     * correctly instead of freezing the table at apply time.
+     */
     function createTranslate(ctx) {
+      const disposers = []
       try {
-        ctx.locale?.register?.(NS, 'en', DICT.en)
-        ctx.locale?.register?.(NS, 'zh', DICT.zh)
+        const a = ctx.locale?.register?.(NS, 'en', DICT.en)
+        const b = ctx.locale?.register?.(NS, 'zh', DICT.zh)
+        for (const dispose of [a, b]) if (typeof dispose === 'function') disposers.push(dispose)
       } catch {
         /* the built-in dictionary below still works */
       }
-      const language = detectLocale(ctx)
-      const table = DICT[language] ?? DICT.en
-      return (key) => table[key] ?? DICT.en[key] ?? key
+      let bound
+      try {
+        bound = ctx.locale?.bind?.(NS)
+      } catch {
+        bound = undefined
+      }
+      const t = (key) => {
+        // Prefer the service's own translator once it knows our namespace.
+        if (typeof bound === 'function') {
+          try {
+            const value = bound(key)
+            if (typeof value === 'string' && value !== key) return value
+          } catch {
+            /* fall back to the built-in table */
+          }
+        }
+        const table = DICT[activeLocaleId(ctx).toLowerCase().startsWith('zh') ? 'zh' : 'en'] ?? DICT.en
+        return table[key] ?? DICT.en[key] ?? key
+      }
+      t.dispose = () => {
+        for (const dispose of disposers) {
+          try {
+            dispose()
+          } catch {
+            /* a failed withdrawal must not break unload */
+          }
+        }
+      }
+      return t
     }
 
     function humanBytes(bytes) {
@@ -179,16 +243,23 @@ window.__ModuleLoader__.load({
       return payload?.snapshot ?? null
     }
 
-    async function requestSync() {
+    async function requestSync(signal) {
       const response = await fetch(SYNC_URL, {
         method: 'POST',
         credentials: 'same-origin',
         headers: { [GUARD_HEADER]: '1', 'content-type': 'application/json' },
         body: '{}',
+        signal,
       })
       const payload = await response.json().catch(() => null)
-      if (!response.ok || payload?.ok !== true) {
-        throw new Error(payload?.error ?? payload?.result?.error ?? `sync ${response.status}`)
+      if (!response.ok) {
+        throw new Error(payload?.error ?? `sync ${response.status}`)
+      }
+      if (payload?.ok !== true) {
+        // A run that was skipped on purpose is not a transport failure, so it
+        // is reported by reason instead of a bare status code.
+        const skipped = payload?.result?.skipped
+        throw new Error(payload?.result?.error ?? (skipped ? `skipped:${skipped}` : `sync ${response.status}`))
       }
       return payload
     }
@@ -235,13 +306,20 @@ window.__ModuleLoader__.load({
 
       const runSync = React.useCallback(async () => {
         setBusy(true)
+        // A sync of a large home takes minutes; without a deadline a hung Host
+        // would pin the button on "Syncing…" forever.
+        const controller = new AbortController()
+        const deadline = setTimeout(() => controller.abort(), 15 * 60000)
         try {
-          const payload = await requestSync()
+          const payload = await requestSync(controller.signal)
           if (payload?.snapshot) setSnapshot(payload.snapshot)
           setFailure(null)
         } catch (error) {
-          setFailure(error?.message ?? String(error))
+          setFailure(
+            error?.name === 'AbortError' ? 'sync timed out after 15 minutes' : error?.message ?? String(error),
+          )
         } finally {
+          clearTimeout(deadline)
           setBusy(false)
         }
       }, [])
@@ -309,6 +387,21 @@ window.__ModuleLoader__.load({
         fontSize: '11px',
         padding: '3px 10px',
       },
+      pillBusy: { cursor: 'progress', opacity: 0.7 },
+      valueRow: { display: 'inline-flex', alignItems: 'center', gap: '6px', justifyContent: 'flex-end' },
+      progressTrack: {
+        background: 'var(--dsw-alias-bg-layer-1)',
+        border: '1px solid var(--dsw-alias-border-l1)',
+        borderRadius: '999px',
+        height: '4px',
+        overflow: 'hidden',
+        width: '100%',
+      },
+      progressFill: {
+        background: 'var(--dsw-alias-brand-primary)',
+        height: '100%',
+        width: '35%',
+      },
       alert: {
         border: '1px solid var(--dsw-alias-state-error-primary)',
         borderRadius: '8px',
@@ -342,11 +435,31 @@ window.__ModuleLoader__.load({
       mono: { fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '11px' },
     }
 
-    function statusLabel(t, snapshot) {
+    function statusLabel(t, snapshot, failed) {
+      // A failure outranks any stale snapshot, so a red indicator can never be
+      // labelled "Idle" or "Up to date".
+      if (failed) return t('status.error')
       if (!snapshot) return t('status.idle')
       if (snapshot.enabled === false) return t('status.disabled')
       if (!snapshot.configured) return t('status.unconfigured')
-      return t(`status.${snapshot.state}`) ?? snapshot.state
+      if (snapshot.lastError) return t('status.error')
+      const key = `status.${snapshot.state}`
+      const localized = t(key)
+      return localized === key ? t('status.idle') : localized
+    }
+
+    /** Turn a raw Host/git failure into something the user can act on. */
+    function explainFailure(t, message) {
+      const text = String(message ?? '')
+      if (text.startsWith('skipped:unconfigured')) return t('error.unconfigured')
+      if (text.startsWith('skipped:disabled')) return t('error.disabled')
+      if (text.startsWith('skipped:')) return `${t('status.error')}: ${text.slice(8)}`
+      if (/auth|401|403|credential|permission|denied/i.test(text)) return `${text}\n${t('error.hintToken')}`
+      if (/could not resolve|not found|404|repository|does not appear to be a git/i.test(text)) {
+        return `${text}\n${t('error.hintRemote')}`
+      }
+      if (/network|timeout|timed out|could not connect|unreachable/i.test(text)) return `${text}\n${t('error.hintNetwork')}`
+      return text
     }
 
     function InfoRow(t, label, value) {
@@ -360,13 +473,16 @@ window.__ModuleLoader__.load({
       const t = props.t ?? ((key) => key)
       const { snapshot, failure, busy, runSync } = useSyncStatus(POLL_MS)
       const tone = failure ? 'error' : stateTone(snapshot?.state, snapshot?.configured, snapshot?.enabled)
-      const text = busy ? t('panel.syncing') : statusLabel(t, snapshot)
+      const text = busy ? t('panel.syncing') : statusLabel(t, snapshot, failure)
+      const hint = explainFailure(t, failure ?? snapshot?.lastError) || t('panel.subtitle')
       return h(
         'button',
         {
           type: 'button',
-          style: styles.pill,
-          title: failure ?? snapshot?.lastError ?? t('panel.subtitle'),
+          style: { ...styles.pill, ...(busy ? styles.pillBusy : {}) },
+          disabled: busy,
+          'aria-label': `${t('panel.title')}: ${text}. ${t('panel.syncNow')}`,
+          title: hint,
           onClick: () => {
             if (!busy) runSync()
           },
@@ -417,8 +533,12 @@ window.__ModuleLoader__.load({
       }
 
       const lastRun = snapshot.lastSync ?? null
+      // While a run is in flight the Host reports its phase and live counts, so
+      // the user sees real progress instead of a frozen button.
+      const stateValue = busy
+        ? t(`status.${snapshot.state}`) : statusLabel(t, snapshot, failure)
       const rows = [
-        InfoRow(t, t('panel.state'), statusLabel(t, snapshot)),
+        InfoRow(t, t('panel.state'), stateValue),
         InfoRow(t, t('panel.transport'), String(snapshot.transport ?? 'git')),
         InfoRow(t, t('panel.remote'), snapshot.remote || '—'),
         InfoRow(t, t('panel.branch'), String(snapshot.branch ?? 'main')),
@@ -445,26 +565,56 @@ window.__ModuleLoader__.load({
           ? h('div', { key: 'unconfigured', style: styles.note }, t('panel.notConfigured'))
           : null,
         h(SyncForm, { key: 'form', t, snapshot, onSaved: refresh }),
-        (failure || snapshot.lastError)
-          ? h('div', { key: 'error', style: styles.alert }, failure ?? snapshot.lastError)
+        busy ? h(ProgressBar, { key: 'progress', t, label: t('panel.syncing') }) : null,
+        failure || snapshot.lastError
+          ? h(
+              'div',
+              { key: 'error', style: styles.alert, role: 'alert' },
+              explainFailure(t, failure ?? snapshot.lastError),
+            )
           : null,
-        h('div', { key: 'card', style: styles.card }, [h('div', { key: 'dot', style: styles.dot(tone) }), ...rows]),
-        h('div', { key: 'recent', style: styles.title }, t('panel.recent')),
-        h(
-          'div',
-          { key: 'runs', style: styles.card },
-          (snapshot.history ?? []).slice(0, 5).map((run, index) =>
-            h('div', { key: `${key}-${index}`, style: styles.row }, [
-              h('span', { key: 'k', style: { ...styles.key, ...styles.mono } }, shortTime(run.finishedAt ?? run.at, '—')),
-              h(
-                'span',
-                { key: 'v', style: { ...styles.value, ...styles.mono } },
-                `${run.ok ? 'ok' : 'failed'} · +${run.added ?? 0} ~${run.changed ?? 0} -${run.removed ?? 0}${run.pushed ? ' ↑' : ''}`,
-              ),
+        // The status dot belongs beside the State row it describes, not as a
+        // stray child of the column-flex card.
+        h('div', { key: 'card', style: styles.card }, [
+          h('div', { key: 'state', style: styles.row }, [
+            h('span', { key: 'k', style: styles.key }, t('panel.state')),
+            h('span', { key: 'v', style: styles.valueRow }, [
+              h('span', { key: 'dot', style: styles.dot(tone), 'aria-hidden': 'true' }),
+              h('span', { key: 'label' }, stateValue),
             ]),
-          ),
-        ),
+          ]),
+          ...rows.slice(1),
+        ]),
+        h('div', { key: 'recent', style: styles.title }, t('panel.recent')),
+        (snapshot.history ?? []).length === 0
+          ? h('div', { key: 'no-runs', style: styles.note }, t('panel.noRuns'))
+          : h(
+              'div',
+              { key: 'runs', style: styles.card },
+              (snapshot.history ?? []).slice(0, 5).map((run, index) =>
+                h('div', { key: `${key}-${index}`, style: styles.row }, [
+                  h('span', { key: 'k', style: { ...styles.key, ...styles.mono } }, shortTime(run.finishedAt ?? run.at, '—')),
+                  h(
+                    'span',
+                    { key: 'v', style: { ...styles.value, ...styles.mono } },
+                    `${run.ok ? t('panel.ok') : t('panel.failed')} · +${run.added ?? 0} ~${run.changed ?? 0} -${run.removed ?? 0}${run.pushed ? ' ↑' : ''}`,
+                  ),
+                ]),
+              ),
+            ),
       ])
+    }
+
+    /**
+     * An indeterminate progress bar: the Host reports a phase, not a
+     * percentage, so the bar must not imply measurable progress.
+     */
+    function ProgressBar(props) {
+      return h(
+        'div',
+        { style: styles.progressTrack, role: 'progressbar', 'aria-label': props.label },
+        h('div', { style: styles.progressFill }),
+      )
     }
 
     /**
@@ -580,10 +730,12 @@ window.__ModuleLoader__.load({
               disabled: state === 'saving',
               onClick: save,
             },
-            state === 'saving' ? t('panel.syncing') : t('settings.save'),
+            state === 'saving' ? t('settings.saving') : t('settings.save'),
           ),
-          state === 'saved' ? h('span', { key: 'ok', style: styles.okNote }, t('settings.saved')) : null,
-          note ? h('span', { key: 'err', style: styles.errorNote }, note) : null,
+          state === 'saved'
+            ? h('span', { key: 'ok', style: styles.okNote, role: 'status', 'aria-live': 'polite' }, t('settings.saved'))
+            : null,
+          note ? h('span', { key: 'err', style: styles.errorNote, role: 'alert' }, note) : null,
         ]),
       ])
     }
@@ -592,6 +744,8 @@ window.__ModuleLoader__.load({
       inject: ['slots', 'locale'],
       apply(ctx) {
         const t = createTranslate(ctx)
+        // Locale registrations are effects: unloading the plugin withdraws them.
+        ctx.effect(() => () => t.dispose?.())
 
         ctx.slots.inject('settings.section', () =>
           ctx.slots.register(
