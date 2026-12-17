@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "title": "工作区同步",
+    "description": "把 DeepSeek Harness 主目录镜像到一个 git 工作区并推送到带凭据的远端仓库，让会话、设置与插件在多台机器之间保持一致。另附可选的自托管同步中继服务，供无法访问 git 远端的机器使用。",
+    "detail": "docs/DETAIL.md"
+  },
+  "status": {
+    "idle": "空闲",
+    "scanning": "扫描中",
+    "copying": "复制中",
+    "syncing": "同步中",
+    "ready": "已是最新",
+    "error": "失败",
+    "disabled": "已停用"
+  },
+  "panel": {
+    "title": "工作区同步",
+    "refresh": "刷新",
+    "syncNow": "立即同步",
+    "configure": "在设置中配置",
+    "files": "文件数",
+    "size": "大小",
+    "lastSync": "最近同步",
+    "never": "从未",
+    "remote": "远端",
+    "branch": "分支",
+    "transport": "传输方式",
+    "notConfigured": "尚未配置 git 远端，请在设置中填写后开始同步。"
+  },
+  "settings": {
+    "section": "工作区同步",
+    "remote": "Git 远端",
+    "remoteHint": "存放镜像的私有仓库地址，支持 HTTPS 或 SSH。",
+    "branch": "分支",
+    "token": "访问令牌",
+    "tokenHint": "保存在 harness 凭据库中。",
+    "autoSync": "自动同步",
+    "autoSyncHint": "每轮对话结束及按固定间隔推送。",
+    "enabled": "启用",
+    "save": "保存",
+    "saved": "已保存",
+    "syncNow": "立即同步",
+    "interval": "同步间隔（分钟）",
+    "intervalHint": "填 0 表示不按固定间隔推送。"
+  }
+}

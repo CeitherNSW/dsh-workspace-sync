@@ -1,0 +1,14 @@
+# The mirror working tree is derived data and must never be committed.
+.dsh-workspace-sync/
+data/
+.dsh-sync/
+
+# Secrets must never reach this repository.
+.credentials.yaml
+*.token
+.env
+.env.*
+
+node_modules/
+.DS_Store
+*.log

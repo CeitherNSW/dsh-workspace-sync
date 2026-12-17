@@ -1,0 +1,42 @@
+{
+  "name": "dsh-workspace-sync",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sync the DeepSeek Harness home directory across machines through a credentialed git remote (or an optional self-hosted sync hub).",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "sync", "git", "backup"],
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

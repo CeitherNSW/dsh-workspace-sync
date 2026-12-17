@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "title": "Workspace sync",
+    "description": "Mirrors the DeepSeek Harness home directory into a git working tree and pushes it to a credentialed remote, so sessions, settings and plugins follow you between machines. Ships an optional self-hosted sync hub for machines that cannot reach a git remote.",
+    "detail": "docs/DETAIL.md"
+  },
+  "status": {
+    "idle": "Idle",
+    "scanning": "Scanning",
+    "copying": "Copying",
+    "syncing": "Syncing",
+    "ready": "Up to date",
+    "error": "Failed",
+    "disabled": "Disabled"
+  },
+  "panel": {
+    "title": "Workspace sync",
+    "refresh": "Refresh",
+    "syncNow": "Sync now",
+    "configure": "Configure in Settings",
+    "files": "Files",
+    "size": "Size",
+    "lastSync": "Last sync",
+    "never": "Never",
+    "remote": "Remote",
+    "branch": "Branch",
+    "transport": "Transport",
+    "notConfigured": "No git remote is configured yet. Add one in Settings to start syncing."
+  },
+  "settings": {
+    "section": "Workspace sync",
+    "remote": "Git remote",
+    "remoteHint": "HTTPS or SSH URL of a private repository.",
+    "branch": "Branch",
+    "token": "Access token",
+    "tokenHint": "Stored in the harness credential store.",
+    "autoSync": "Sync automatically",
+    "autoSyncHint": "Push after each turn and on a fixed interval.",
+    "enabled": "Enabled",
+    "save": "Save",
+    "saved": "Saved",
+    "syncNow": "Sync now",
+    "interval": "Interval (minutes)",
+    "intervalHint": "0 disables the periodic push."
+  }
+}

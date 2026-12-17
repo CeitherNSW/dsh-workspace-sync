@@ -1,0 +1,37 @@
+# dsh-workspace-sync: one Host row. It inserts no override of any shipped component.
+# All tunables live under `config`; the user's own cordis.patch.yml layer can
+# override this row by id without touching the bundle.
+- insert:
+    - id: workspace-sync
+      name: dsh-workspace-sync
+      config:
+        # Absolute path of the DSH home to mirror. Default: <home>/.dsh
+        dshHome: null
+        # Working tree that holds the mirror. MUST live outside dshHome.
+        worktreeDir: null
+        # Transport: git remote (primary) or the optional self-hosted hub.
+        transport: git
+        remote: ''
+        branch: main
+        enabled: true
+        autoSync: false
+        debounceMs: 45000
+        intervalMinutes: 0
+        maxFileBytes: 8388608
+        # Downloaded toolchains and installed plugin dependencies are excluded
+        # by default; set true to mirror them too.
+        includeHeavy: false
+        ignore: []
+        authorName: DSH Workspace Sync
+        authorEmail: dsh-workspace-sync@localhost
+        # Credential reference resolved through ctx.credentials, and the
+        # ambient environment-variable fallback used when it is unset.
+        gitCredentialRef: dsh-workspace-sync/git-token
+        tokenEnv: DSH_SYNC_GIT_TOKEN
+        hub:
+          baseUrl: ''
+          repo: default
+          tokenRef: dsh-workspace-sync/hub-token
+          tokenEnv: DSH_SYNC_HUB_TOKEN
+        # Expose a same-origin read-only status route for the Client half.
+        httpRoute: true
