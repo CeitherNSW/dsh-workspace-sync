@@ -243,7 +243,7 @@ test('ensureRepo initializes the repository, remote and .gitignore', { skip: GIT
 
   // .gitignore is written with only the two documented patterns
   assert.equal(await readFile(join(dir, '.gitignore'), 'utf8'), DEFAULT_GITIGNORE);
-  assert.equal(DEFAULT_GITIGNORE, '*.lock\nsession.lock\n');
+  assert.equal(DEFAULT_GITIGNORE, '*.lock\nsession.lock\n.dsh-sync/\n');
 
   // a user's .gitignore is preserved
   await writeFile(join(dir, '.gitignore'), 'custom\n');

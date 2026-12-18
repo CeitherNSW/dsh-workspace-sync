@@ -629,6 +629,11 @@ export async function applyToWorktree(state, rootDir, worktreeDataDir, options =
       }
       if (matchesAny(rel, manifestIgnore)) continue;
       if (Object.prototype.hasOwnProperty.call(files, rel)) continue;
+      // Only remove files this device previously owned. A shared branch can
+      // hold another device's mirrored files, and those are not ours to delete:
+      // without this check one machine's sync erases every other machine's data.
+      const owned = manifestFiles !== null && Object.prototype.hasOwnProperty.call(manifestFiles, rel);
+      if (!owned) continue;
       try {
         await rm(abs, { force: true });
         deleted.push(rel);

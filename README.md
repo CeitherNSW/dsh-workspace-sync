@@ -62,6 +62,38 @@ backup target.
 
 ## 2. Integration points the plugin exposes
 
+### Recommended: keep code and mirror on separate branches
+
+This repository holds the plugin source. If you point the plugin at *this* repo,
+put the mirror on its own branch so source changes and mirrored harness data
+never interleave:
+
+```yaml
+- id: workspace-sync
+  name: dsh-workspace-sync
+  config:
+    remote: git@github.com:<you>/dsh-workspace-sync.git
+    branch: sync          # the mirror; `main` keeps the source
+```
+
+Pointing it at `main` also works — the plugin force-stages its own `data/`
+directory, so a repository-level `.gitignore` cannot silently suppress the
+mirror — but a dedicated branch keeps the history readable.
+
+### Multi-device semantics
+
+The mirror is one-way and device-owned:
+
+- Each machine keeps its **own** mirror manifest under
+  `.dsh-workspace-sync/.dsh-sync/`, which is excluded through
+  `.git/info/exclude` and never committed. A device therefore only deletes
+  files it previously mirrored itself, so two machines sharing a branch do not
+  erase each other's data.
+- When two machines mirror the same path with different content, the later push
+  rebases; on a conflict the working tree is regenerated from this machine's own
+  harness home and recommitted, because the mirror is derived data.
+- Session logs are per-machine, so in practice the two sets are disjoint.
+
 These are the stable seams. Nothing else needs to exist for the plugin to work
 with Option A.
 

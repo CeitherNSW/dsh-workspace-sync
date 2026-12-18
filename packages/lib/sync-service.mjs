@@ -285,6 +285,14 @@ export class SyncService {
             authorName: this.config.authorName,
             authorEmail: this.config.authorEmail,
             push: options.push !== false,
+            // A conflicted rebase resets the working tree, which removes the
+            // mirrored files; rebuild them from the source before recommitting.
+            regenerate: async () => {
+              const fresh = await this.scan({ mirror: true })
+              if (Object.keys(fresh.state.files).length === 0) {
+                throw new Error('refusing to publish an empty mirror')
+              }
+            },
           })
           result.committed = synced.committed
           result.pushed = synced.pushed

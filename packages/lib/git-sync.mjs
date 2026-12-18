@@ -11,7 +11,7 @@
  */
 
 import { spawn } from 'node:child_process';
-import { mkdir, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 /** Default per-command timeout. */
@@ -28,8 +28,26 @@ export const TOKEN_ENV_VAR = 'DSH_SYNC_TOKEN';
  */
 export const TOKEN_HELPER = '!f() { if [ "$1" = get ]; then printf \'username=x-access-token\\npassword=%s\\n\' "$DSH_SYNC_TOKEN"; fi; }; f';
 
-/** Contents written to `.gitignore` when the file is missing. */
-export const DEFAULT_GITIGNORE = '*.lock\nsession.lock\n';
+/**
+ * Contents written to `.gitignore` when the file is missing.
+ *
+ * The mirror manifest is device-local bookkeeping: it records which relative
+ * paths THIS machine saw and mirrored. When it is committed, every device reads
+ * another device's view of the tree and deletes files it does not own. Keep it
+ * untracked so each machine keeps its own.
+ */
+export const DEFAULT_GITIGNORE = '*.lock\nsession.lock\n.dsh-sync/\n';
+
+/**
+ * The directory under the working tree that holds the mirrored harness home.
+ * It is force-staged so an inherited `.gitignore` rule cannot suppress it.
+ */
+export const DATA_DIR = 'data';
+
+/** The device-local manifest directory, kept untracked. */
+export const MANIFEST_DIR = '.dsh-sync';
+/** The `.gitignore` entry that keeps the manifest device-local. */
+export const MANIFEST_IGNORE = '.dsh-sync/';
 
 /**
  * Replace every secret occurrence with `***`.
@@ -190,6 +208,29 @@ function describeFailure(label, result) {
  * }} options
  * @returns {Promise<{created: boolean, log: string[]}>}
  */
+/**
+ * Keep the device-local manifest out of this clone's index without touching the
+ * repository's tracked `.gitignore`. `.git/info/exclude` is never committed.
+ */
+async function excludeLocally(dir, run, token, signal, say) {
+  const file = join(dir, '.git', 'info', 'exclude');
+  try {
+    let current = '';
+    try {
+      current = await readFile(file, 'utf8');
+    } catch {
+      await mkdir(join(dir, '.git', 'info'), { recursive: true });
+    }
+    const lines = current.split('\n').map((line) => line.trim());
+    if (lines.includes(MANIFEST_IGNORE)) return;
+    const next = `${current.replace(/\n*$/, '')}${current.trim() === '' ? '' : '\n'}${MANIFEST_IGNORE}\n`;
+    await writeFile(file, next, 'utf8');
+    say(`excluded ${MANIFEST_IGNORE} locally via .git/info/exclude`);
+  } catch (error) {
+    say(`could not write .git/info/exclude: ${error?.message ?? error}`);
+  }
+}
+
 export async function ensureRepo(options) {
   const {
     dir,
@@ -238,8 +279,18 @@ export async function ensureRepo(options) {
   if (!(await exists(gitignore))) {
     await writeFile(gitignore, DEFAULT_GITIGNORE, 'utf8');
     say('wrote .gitignore');
+  } else {
+    // The user's own file is never rewritten. The device-local manifest is
+    // excluded through `.git/info/exclude`, which is private to this clone and
+    // is never committed, so appending there cannot leak or surprise anyone.
+    await excludeLocally(dir, run, token, signal, say);
   }
-
+  // Stop tracking the manifest if an earlier run committed it; leaving it in
+  // the index would keep exporting this device's bookkeeping to every peer.
+  const untrack = await run({ cwd: dir, args: ['rm', '-r', '--cached', '--ignore-unmatch', MANIFEST_DIR], token, signal });
+  if (untrack.code !== 0 && !/did not match any files|pathspec/i.test(untrack.stderr || '')) {
+    say(describeFailure('git rm --cached', untrack));
+  }
   return { created, log };
 }
 
@@ -258,6 +309,7 @@ export async function ensureRepo(options) {
  *   push?: boolean,
  *   deps?: { runGit?: Function, exists?: Function },
  *   signal?: AbortSignal,
+ *   regenerate?: () => void | Promise<void>,
  * }} options
  * @returns {Promise<{
  *   committed: boolean, commit: string|null, pushed: boolean, pulled: boolean,
@@ -277,6 +329,7 @@ export async function syncRepo(options) {
     push = true,
     deps = {},
     signal,
+    regenerate,
   } = options;
 
   const run = deps.runGit ?? runGit;
@@ -321,6 +374,15 @@ export async function syncRepo(options) {
     if (added.code !== 0) {
       say(describeFailure('git add', added));
       return false;
+    }
+    // The mirror directory is this plugin's own data. A repository may already
+    // track its own `.gitignore` (for example the one shipped with this source
+    // tree, which ignores `data/`), and an inherited rule must not silently
+    // prevent the mirror from ever being published. Force-add the directory we
+    // own so its content is staged regardless of any ignore rule above it.
+    const forced = await invocation(['add', '-A', '-f', DATA_DIR]);
+    if (forced.code !== 0) {
+      say(describeFailure(`git add -f ${DATA_DIR}`, forced));
     }
     const staged = await invocation(['diff', '--cached', '--quiet']);
     if (staged.code === 0) return false; // nothing staged
@@ -403,7 +465,21 @@ export async function syncRepo(options) {
         return result;
       }
       say(`reset --hard origin/${branch}`);
-      // Re-run add/commit once so regenerated content is captured.
+      // `reset --hard` discards the mirrored files together with the commit, so
+      // the working tree must be REBUILT from the source before anything is
+      // recommitted. Without this the tree is empty of mirror content and the
+      // run would report success while uploading nothing.
+      if (typeof regenerate === 'function') {
+        try {
+          await regenerate();
+          say('regenerated the working tree after reset');
+        } catch (error) {
+          say(`regeneration failed: ${error?.message ?? error}`);
+          result.commit = await headCommit();
+          return result;
+        }
+      }
+      // Re-run add/commit so regenerated content is captured.
       const recommitted = await commitIfChanged();
       if (recommitted) {
         result.committed = true;

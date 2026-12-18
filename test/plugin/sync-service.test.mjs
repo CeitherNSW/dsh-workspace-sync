@@ -160,3 +160,131 @@ test('refuses a working tree inside the DSH home', { skip: !gitAvailable }, asyn
   assert.match(problems[0], /outside/)
   assert.deepEqual(validatePaths({ dshHome, worktreeDir }), [])
 })
+
+test('a conflicted push still publishes the mirror, not an empty tree', { skip: !gitAvailable }, async () => {
+  // Regression: the conflicted-rebase path used to `reset --hard` the working
+  // tree, which deleted the mirrored files, then recommitted the now-empty tree
+  // and reported success. The remote received nothing.
+  //
+  // The conflict here is a genuine content conflict on a shared path: both
+  // devices mirror `storages/workspace.json` with different content, which is
+  // the realistic case when two machines sync the same harness home.
+  const { SyncService } = await import(path.join(libDir, 'sync-service.mjs'))
+
+  const rootDir = await mkdtemp(path.join(os.tmpdir(), 'dsh-sync-conflict-'))
+  try {
+    const homeA = path.join(rootDir, 'home-a')
+    const homeB = path.join(rootDir, 'home-b')
+    const origin = path.join(rootDir, 'origin.git')
+    for (const home of [homeA, homeB]) await mkdir(path.join(home, 'storages'), { recursive: true })
+    await writeFile(path.join(homeA, 'storages', 'workspace.json'), '{"owner":"A","v":1}')
+    await writeFile(path.join(homeB, 'storages', 'workspace.json'), '{"owner":"B","v":2}')
+    await run('git', ['init', '--bare', '--initial-branch=main', origin])
+
+    const makeService = (home, tree, device) =>
+      new SyncService({
+        config: {
+          enabled: true,
+          transport: 'git',
+          remote: origin,
+          branch: 'main',
+          authorName: 'T',
+          authorEmail: 't@test.local',
+        },
+        dshHome: home,
+        worktreeDir: tree,
+        log: () => {},
+        env: { HOME: rootDir, DSH_SYNC_DEVICE_ID: device },
+      })
+
+    const a = await makeService(homeA, path.join(rootDir, 'tree-a'), 'device-a')
+    const first = await a.sync({ reason: 'test' })
+    assert.equal(first.pushed, true)
+    assert.equal(first.files, 1)
+
+    const b = await makeService(homeB, path.join(rootDir, 'tree-b'), 'device-b')
+    const second = await b.sync({ reason: 'test' })
+    assert.equal(second.ok, true, `sync ok: ${second.error}`)
+    assert.equal(second.conflict, true, 'the conflict path was exercised')
+    assert.equal(second.pushed, true, 'the tree converges on the remote')
+
+    // THE ASSERTION THAT WAS MISSING: after the reset and rebuild, the mirror
+    // must be on the remote and must not be empty.
+    const { stdout: remoteFiles } = await run('git', ['--git-dir', origin, 'ls-tree', '-r', '--name-only', 'main'])
+    const files = remoteFiles.split('\n').filter(Boolean)
+    assert.ok(
+      files.some((file) => file.includes('storages/workspace.json')),
+      `the mirrored file reached the remote; remote held: ${JSON.stringify(files)}`,
+    )
+    // The pushed content is a real file, not an empty blob.
+    const { stdout: blob } = await run('git', ['--git-dir', origin, 'show', 'main:data/storages/workspace.json'])
+    assert.ok(blob.trim().length > 0, 'the pushed blob is not empty')
+
+    // The manifest is device-local bookkeeping and must never be committed.
+    assert.ok(
+      !files.some((file) => file.startsWith('.dsh-sync/')),
+      `the device-local manifest stayed untracked; remote held: ${JSON.stringify(files)}`,
+    )
+  } finally {
+    await rm(rootDir, { recursive: true, force: true })
+  }
+})
+
+test('publishes the mirror even when the repository ignores the data directory', { skip: !gitAvailable }, async () => {
+  // Regression: the source tree ships a `.gitignore` that ignores `data/`.
+  // Because the mirror lives there, an inherited ignore rule silently blocked
+  // every commit: sync reported success while the remote stayed unchanged.
+  const { SyncService } = await import(path.join(libDir, 'sync-service.mjs'))
+
+  const rootDir = await mkdtemp(path.join(os.tmpdir(), 'dsh-sync-ignored-'))
+  try {
+    const home = path.join(rootDir, 'home')
+    await mkdir(path.join(home, 'storages'), { recursive: true })
+    await writeFile(path.join(home, 'storages', 'workspace.json'), '{"workspaces":["real"]}')
+
+    // A repository that already tracks a `.gitignore` ignoring `data/`.
+    const origin = path.join(rootDir, 'origin.git')
+    const seed = path.join(rootDir, 'seed')
+    await mkdir(seed, { recursive: true })
+    await run('git', ['init', '--bare', '--initial-branch=main', origin])
+    await run('git', ['init', '-q', '-b', 'main'], { cwd: seed })
+    await writeFile(path.join(seed, '.gitignore'), 'data/\n.dsh-sync/\n')
+    await writeFile(path.join(seed, 'README.md'), '# host repository\n')
+    await run('git', ['-c', 'user.name=T', '-c', 'user.email=t@test.local', 'add', '-A'], { cwd: seed })
+    await run('git', ['-c', 'user.name=T', '-c', 'user.email=t@test.local', 'commit', '-q', '-m', 'seed'], { cwd: seed })
+    await run('git', ['remote', 'add', 'origin', origin], { cwd: seed })
+    await run('git', ['push', '-q', 'origin', 'main'], { cwd: seed })
+
+    const worktree = path.join(rootDir, 'tree')
+    await mkdir(worktree, { recursive: true })
+    await run('git', ['init', '-q', '-b', 'main'], { cwd: worktree })
+    await run('git', ['remote', 'add', 'origin', origin], { cwd: worktree })
+    await run('git', ['fetch', '-q', 'origin', 'main'], { cwd: worktree })
+    await run('git', ['reset', '-q', '--hard', 'origin/main'], { cwd: worktree })
+
+    const service = new SyncService({
+      config: { enabled: true, transport: 'git', remote: origin, branch: 'main', authorName: 'T', authorEmail: 't@test.local' },
+      dshHome: home,
+      worktreeDir: worktree,
+      log: () => {},
+      env: { HOME: rootDir, DSH_SYNC_DEVICE_ID: 'ignored-device' },
+    })
+
+    const result = await service.sync({ reason: 'ignored' })
+    assert.equal(result.ok, true, `sync ok: ${result.error}`)
+    assert.equal(result.pushed, true)
+    assert.equal(result.committed, true, 'a commit was actually created')
+
+    // The mirrored file must exist on the remote despite the ignore rule.
+    const { stdout: remoteFiles } = await run('git', ['--git-dir', origin, 'ls-tree', '-r', '--name-only', 'main'])
+    const files = remoteFiles.split('\n').filter(Boolean)
+    assert.ok(
+      files.some((file) => file === 'data/storages/workspace.json'),
+      `the mirror reached the remote; remote held: ${JSON.stringify(files)}`,
+    )
+    assert.ok(files.includes('README.md'), 'the repository\'s own files were preserved')
+    assert.ok(!files.some((file) => file.startsWith('.dsh-sync/')), 'the manifest stayed local')
+  } finally {
+    await rm(rootDir, { recursive: true, force: true })
+  }
+})
