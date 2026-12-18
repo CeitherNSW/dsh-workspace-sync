@@ -1,0 +1,321 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1796094683929,
+      "cwd": "/Users/ceither/Documents/Dynamo",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 920,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 917,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 919
+          },
+          "lastTurn": 1
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 920,
+        "val": "danger-full-access"
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 920,
+        "val": {
+          "policy": "never",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 920,
+        "val": {
+          "headerSeq": 13,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 13,
+            "assistantTokens": 21202,
+            "usage": {
+              "inputTokens": 250481,
+              "outputTokens": 24865,
+              "totalTokens": 275346
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 920,
+        "val": null
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 920,
+        "val": {
+          "turns": 1,
+          "steps": 103,
+          "llmMs": 2661436,
+          "toolMs": 513996,
+          "ttftMs": 1574642,
+          "ttftSteps": 103,
+          "decodeMs": 1086794,
+          "decodeTokens": 64548,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 920,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 5,
+              "prompt": "You are researching NVIDIA Dynamo (open-source da…",
+              "response": "I have gathered comprehensive primary-source material. Here is my report. --- # NVIDIA Dynamo — Ecosystem, How-To-Use,…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 920,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 920,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 16709147,
+            "outputTokens": 64548,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 103,
+            "buckets": {
+              "uncachedInputTokens": 250481,
+              "outputTokens": 24865,
+              "cacheReadTokens": 0,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 920,
+        "val": {
+          "surfaceTokens": 251253,
+          "contextWindow": 1000000,
+          "pressureTokens": 250481,
+          "sampledSurfaceTokens": 230051
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 920,
+        "val": "You are researching NVIDIA Dynamo"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 920,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 920,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 920,
+        "val": "standard"
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 920,
+        "val": {
+          "lastUsed": {
+            "provider": "smartwin-test",
+            "model": "deepseek-v4.1-flash-nvfp4"
+          },
+          "pending": null
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 920,
+        "val": "/Users/ceither/Documents/Dynamo"
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 920,
+        "val": {
+          "systems": [
+            {
+              "seq": 8,
+              "tokens": 1544
+            }
+          ],
+          "surfaceTokens": 251253,
+          "breakdown": {
+            "systemTokens": 1544,
+            "toolsTokens": 7898,
+            "messageTokens": 249709
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 920,
+        "val": {
+          "first": {
+            "seq": 9,
+            "text": "You are researching NVIDIA Dynamo (open-source datacenter-scale LLM inference framework, https://github.com/ai-dynamo/dynamo, docs https://docs.nvidia.com/dynamo/). Use web_search and web_fetch extensively. Today is 2026-12-01.\n\nYOUR SCOPE: **Ecosystem, how-to-use, code-level detail, and comparisons.** Specifically:\n1. Concrete getting-started paths: how a user installs and runs Dynamo (pip install ai-dynamo / ai-dynamo[sglang|trtllm|vllm], container images, `dynamo serve` / `dynamo run`, Kubernetes via Helm, examples directory structure). Include actual commands verbatim from the docs.\n2. Code-level configuration examples: a minimal `dynamo serve` graph/disaggregated example (e.g. `Frontend` + `VllmWorker` + `VllmPrefillWorker`), the Python decorator/API for defining graphs (`@dynamo_endpoint`, `dynamo.graph`?), YAML config options, CLI flags. Show real code snippets from docs/examples.\n3. Comparison table material: Dynamo vs. TensorRT-LLM (Dynamo is the orchestrator layer, TRT-LLM is the engine), vs. vLLM (when to use the vLLM backend inside Dynamo), vs. SGLang, vs. Ray Serve / KServe / Triton, vs. llm-d / AIBrix / Mooncake / DistServe / Splitwise. What is genuinely unique to Dynamo and what is common to all.\n4. The Dynamo ecosystem: NIXL, Dynamo Cloud/operator, Dynamo on AWS EKS / Azure AKS / GKE, NVIDIA AI Enterprise support, NVCF, DGX Cloud, partners (Baseten, Fireworks, Together, CoreWeave, etc. if mentioned), and integration with NIM.\n5. Limitations, criticisms, and open questions: what Dynamo does NOT do well, complexity/cost of setup, community/competitor criticism, licensing (Apache 2.0?), governance.\n6. Learning resources: official blog series, GTC talks, papers/presentations, the Dynamo \"day-0\" support pattern for new models, DeepSeek-R1 day-0 blog, and any academic papers about disaggregated serving that explain the fundamentals (DistServe, Splitwise, Mooncake).\n\nReturn detailed structured markdown. Cite source URLs in parentheses for every claim. Include verbatim commands and code snippets exactly as documented. Mark uncertain items as \"uncertain\". Prefer primary NVIDIA sources and the GitHub repo. Do not invent commands or code.\nYour final answer is delivered automatically if your parent is still online. Include the result and relevant evidence in that answer; the parent does not receive your full transcript, tool output, or reasoning. If your last action is a message to your parent, the completion notice omits your final answer; include the result and relevant evidence in that message."
+          },
+          "count": 1,
+          "lastSeq": 9
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 920,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 920,
+        "val": {
+          "preset": "danger-full-access",
+          "sandbox": "danger-full-access",
+          "approval": "never",
+          "seeded": false
+        }
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 920,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 920,
+        "val": {
+          "descriptorSeen": true,
+          "settledMs": 3153370,
+          "lastTurnCompleted": true
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 920,
+        "val": {
+          "identity": {
+            "mode": "continuable",
+            "label": "Dynamo ecosystem research",
+            "seq": 0
+          }
+        }
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 920,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "30fc4071-c461-450c-9821-e12c28f1e21b",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "timeContext": {
+        "ver": 3,
+        "seq": 920,
+        "val": {
+          "lastMessageTime": 1796097837309,
+          "lastInjectionTime": 1796097201862,
+          "lastTurnInjectionTime": null,
+          "browserTurn": 1,
+          "browserTimeZones": []
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 920,
+        "val": null
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 920,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 920,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "conversationContinuation": {
+        "ver": 4,
+        "seq": 920,
+        "val": {
+          "admitted": false,
+          "failedAttempt": false,
+          "ending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 920,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1796094684037
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 920,
+        "val": null
+      }
+    }
+  }
+}

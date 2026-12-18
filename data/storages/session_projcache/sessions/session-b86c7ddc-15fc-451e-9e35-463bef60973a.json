@@ -1,0 +1,287 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1792059223474,
+      "cwd": "/Users/ceither/Documents/deepseek-harness/default-workspace",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "title": {
+        "ver": 1,
+        "seq": 26,
+        "val": "pm2 查看应用端口"
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 26,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "pm2如何查看应用端口"
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 26,
+        "val": {}
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 26,
+        "val": "workspace-write"
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 26,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 26,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 1000,
+            "outputTokens": 1662,
+            "cacheReadTokens": 16256,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 2,
+            "buckets": {
+              "uncachedInputTokens": 255,
+              "outputTokens": 1269,
+              "cacheReadTokens": 8576,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 26,
+        "val": {
+          "surfaceTokens": 3822,
+          "contextWindow": 1000000,
+          "pressureTokens": 8831,
+          "sampledSurfaceTokens": 2944
+        }
+      },
+      "contextBreakdown": {
+        "ver": 5,
+        "seq": 26,
+        "val": {
+          "nodes": [
+            {
+              "seq": 7,
+              "heuristicTokens": 1959,
+              "system": true
+            },
+            {
+              "seq": 8,
+              "heuristicTokens": 11,
+              "system": false
+            },
+            {
+              "seq": 9,
+              "heuristicTokens": 133,
+              "system": false
+            },
+            {
+              "seq": 10,
+              "heuristicTokens": 472,
+              "system": false
+            },
+            {
+              "seq": 18,
+              "heuristicTokens": 360,
+              "system": false
+            },
+            {
+              "seq": 20,
+              "heuristicTokens": 9,
+              "system": false
+            },
+            {
+              "seq": 24,
+              "heuristicTokens": 878,
+              "system": false
+            }
+          ],
+          "breakdown": {
+            "systemTokens": 1959,
+            "toolsTokens": 6112,
+            "messageTokens": 1863
+          }
+        }
+      },
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 26,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 22,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 25
+          },
+          "lastTurn": 1
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 26,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 26,
+        "val": {
+          "turns": 1,
+          "steps": 2,
+          "llmMs": 10848,
+          "toolMs": 66,
+          "ttftMs": 1629,
+          "ttftSteps": 2,
+          "decodeMs": 9219,
+          "decodeTokens": 1662,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 26,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "pm2如何查看应用端口",
+              "response": "pm2 本身**没有**直接显示端口的列（`pm2 list` 只有 status/cpu/mem 等），要看端口得从「启动参数/环境变量」或「进程实际监听」两个方向查。 ## 1. 看启动配置里声明的端口（最快） ```bash pm2…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 26,
+        "val": "standard"
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 26,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "subagentCatalog": {
+        "ver": 3,
+        "seq": 26,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 26,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 26,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 4,
+        "seq": 26,
+        "val": {
+          "id": "session-b86c7ddc-15fc-451e-9e35-463bef60973a",
+          "members": [],
+          "tasks": [],
+          "messages": [],
+          "delivered": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 26,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": false
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 26,
+        "val": null
+      },
+      "plan": {
+        "ver": 3,
+        "seq": 26,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 26,
+        "val": null
+      },
+      "modelSelection": {
+        "ver": 2,
+        "seq": 26,
+        "val": {
+          "lastUsed": {
+            "provider": "deepseek-official",
+            "model": "deepseek-flash",
+            "reasoningEffort": "max"
+          },
+          "pending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 26,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1792059287465
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 26,
+        "val": null
+      }
+    }
+  }
+}

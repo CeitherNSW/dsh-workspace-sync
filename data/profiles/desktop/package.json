@@ -1,0 +1,24 @@
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dependencies": {
+    "@deepseek-ai/dsh-feishu": "0.3.0-rc.3",
+    "dsh-plugin-whale-pet": "^0.2.9",
+    "dsh-whale-widget": "^0.4.2",
+    "dsh-workspace-sync": "link:/Users/ceither/Documents/dsh历史同步/packages"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "@deepseek-ai/dsh-desktop-host",
+        "dsh-whale-widget",
+        "@deepseek-ai/dsh-experimental-auto-review",
+        "@deepseek-ai/dsh-client-ui-connectors",
+        "@deepseek-ai/dsh-feishu",
+        "dsh-workspace-sync"
+      ]
+    }
+  }
+}

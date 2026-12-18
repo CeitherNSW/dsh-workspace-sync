@@ -1,0 +1,323 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1794986311580,
+      "cwd": "/Users/ceither/Documents/ServerTest",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 166,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 162,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 164
+          },
+          "lastTurn": 2
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 166,
+        "val": "workspace-write"
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 166,
+        "val": {
+          "policy": "ask",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 166,
+        "val": {
+          "headerSeq": 12,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 12,
+            "assistantTokens": 233,
+            "usage": {
+              "inputTokens": 2176,
+              "outputTokens": 432,
+              "totalTokens": 44080,
+              "cacheReadTokens": 41472
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 166,
+        "val": null
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 166,
+        "val": {
+          "turns": 2,
+          "steps": 24,
+          "llmMs": 401428,
+          "toolMs": 101966,
+          "ttftMs": 85756,
+          "ttftSteps": 24,
+          "decodeMs": 315672,
+          "decodeTokens": 24460,
+          "lastTurn": 2,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 166,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "iPhone使用node调试",
+              "response": "搞定。总结一下： ## 你现在要做的 3 步 1. **iPhone 装 a-Shell full**:App Store 装 [TestFlight](https://testflight.apple.com/join/WUdKe3f4…"
+            },
+            {
+              "turn": 2,
+              "seq": 123,
+              "prompt": "testflight提示需要兑换才能测试",
+              "response": "指南已更新。给你重新捋一下现状和行动建议： ## TestFlight “需要兑换”的真相 - **名额满了**:TestFlight 公开链接上限 1 万人，满了之后就会显示需要兑换码。a-Shell 那个链接流传很广，满了不意外。只能…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 166,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 166,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 95348,
+            "outputTokens": 24460,
+            "cacheReadTokens": 495360,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 2,
+            "step": 7,
+            "buckets": {
+              "uncachedInputTokens": 2176,
+              "outputTokens": 432,
+              "cacheReadTokens": 41472,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 166,
+        "val": {
+          "surfaceTokens": 46254,
+          "contextWindow": 1000000,
+          "pressureTokens": 43648,
+          "sampledSurfaceTokens": 46021
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 166,
+        "val": "iPhone使用node调试"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 166,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 166,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 166,
+        "val": "standard"
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 166,
+        "val": {
+          "lastUsed": {
+            "provider": "smartwin-test",
+            "model": "glm53-flash-nvfp4"
+          },
+          "pending": null
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 166,
+        "val": "/Users/ceither/Documents/ServerTest"
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 166,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 1542
+            }
+          ],
+          "surfaceTokens": 46254,
+          "breakdown": {
+            "systemTokens": 1542,
+            "toolsTokens": 7898,
+            "messageTokens": 44712
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 166,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "iPhone使用node调试"
+          },
+          "count": 2,
+          "lastSeq": 126
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 166,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 166,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": false
+        }
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 166,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 166,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 166,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 166,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "session-60bac20e-91c1-4847-a099-c2cfedf9b388",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "timeContext": {
+        "ver": 3,
+        "seq": 166,
+        "val": {
+          "lastMessageTime": 1794987136806,
+          "lastInjectionTime": 1794987007577,
+          "lastTurnInjectionTime": null,
+          "browserTurn": 2,
+          "browserTimeZones": [
+            "Asia/Shanghai"
+          ]
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 166,
+        "val": null
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 166,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 166,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "conversationContinuation": {
+        "ver": 4,
+        "seq": 166,
+        "val": {
+          "admitted": false,
+          "failedAttempt": false,
+          "ending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 166,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1794987007576
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 166,
+        "val": null
+      }
+    }
+  }
+}

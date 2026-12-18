@@ -1,0 +1,297 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1792749403289,
+      "cwd": "/Users/ceither/Documents/deepseek-harness/default-workspace",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "title": {
+        "ver": 1,
+        "seq": 507,
+        "val": "Nvidia GTC 提案文档标准格式"
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 507,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "Nvidia GTC提案文档是否有标准格式"
+          },
+          "count": 4,
+          "lastSeq": 419
+        }
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 507,
+        "val": {}
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 507,
+        "val": "workspace-write"
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 507,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 507,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 73229,
+            "outputTokens": 47157,
+            "cacheReadTokens": 4672124,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 4,
+            "step": 13,
+            "buckets": {
+              "uncachedInputTokens": 217,
+              "outputTokens": 664,
+              "cacheReadTokens": 124544,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 507,
+        "val": {
+          "surfaceTokens": 73164,
+          "contextWindow": 1000000,
+          "pressureTokens": 124761,
+          "sampledSurfaceTokens": 72890
+        }
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 507,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 1870
+            }
+          ],
+          "surfaceTokens": 73164,
+          "breakdown": {
+            "systemTokens": 1870,
+            "toolsTokens": 7836,
+            "messageTokens": 71294
+          }
+        }
+      },
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 507,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 502,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 505
+          },
+          "lastTurn": 4
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 507,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 507,
+        "val": {
+          "turns": 4,
+          "steps": 61,
+          "llmMs": 865260,
+          "toolMs": 184289,
+          "ttftMs": 386190,
+          "ttftSteps": 60,
+          "decodeMs": 479070,
+          "decodeTokens": 47157,
+          "lastTurn": 4,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 507,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "Nvidia GTC提案文档是否有标准格式",
+              "response": "## 结论 **NVIDIA 不为 GTC 提案提供统一的 Word/PDF 模板，“标准格式”其实是一套在线投稿表单的字段规范，加上录用后的素材技术规格。** 也就是说：提案只能按官网投稿入口逐项填写表单，不接受“交一份文档”的做法；N…"
+            },
+            {
+              "turn": 2,
+              "seq": 137,
+              "prompt": "/Users/ceither/Documents/FactoryEvolve/汇报.pptx，根据…",
+              "response": "我已读完 `汇报.pptx`（38 页，Factory AI · SmartWin & SiCore 算力平台合作计划）。为确定目标，我先确认一下“提案”指哪一种，因为这决定文档结构完全不同："
+            },
+            {
+              "turn": 3,
+              "seq": 339,
+              "prompt": "继续未完成的任务",
+              "response": "已完成。基于 [汇报.pptx](/Users/ceither/Documents/FactoryEvolve/汇报.pptx)（38 页，Factory AI · SmartWin & SiCore 算力平台合作计划）产出了 **GTC…"
+            },
+            {
+              "turn": 4,
+              "seq": 416,
+              "prompt": "给我一份只含中文，不要完全对照此标准，主要用于向英伟达中国展示，来判断是否符合提案要求",
+              "response": "已重做：**纯中文、3 页、按“说服对方判断”组织**，不再逐项对齐投稿表单： [GTC2027_提案说明_中文版_初稿v0.2.docx](gtc-proposal/GTC2027_提案说明_中文版_初稿v0.2.docx) ## 和上…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 507,
+        "val": "standard"
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 507,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 507,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": false
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 507,
+        "val": "/Users/ceither/Documents/deepseek-harness/default-workspace"
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 507,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 507,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 507,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 4,
+        "seq": 507,
+        "val": {
+          "id": "session-4f6e46da-e3bd-4d76-ba20-4dc37de381a1",
+          "members": [],
+          "tasks": [],
+          "messages": [],
+          "delivered": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "timeContext": {
+        "ver": 2,
+        "seq": 507,
+        "val": {
+          "lastMessageTime": 1792753886476,
+          "lastInjectionTime": 1792753605276,
+          "lastTurnInjectionTime": null
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 507,
+        "val": null
+      },
+      "plan": {
+        "ver": 3,
+        "seq": 507,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 507,
+        "val": null
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 507,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "modelSelection": {
+        "ver": 2,
+        "seq": 507,
+        "val": {
+          "lastUsed": {
+            "provider": "deepseek-official",
+            "model": "deepseek-flash",
+            "reasoningEffort": "high"
+          },
+          "pending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 507,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1792753812253
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 507,
+        "val": null
+      }
+    }
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1796094683928,
+      "cwd": "/Users/ceither/Documents/Dynamo",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 420,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 417,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 419
+          },
+          "lastTurn": 1
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 420,
+        "val": "danger-full-access"
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 420,
+        "val": {
+          "policy": "never",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 420,
+        "val": {
+          "headerSeq": 13,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 13,
+            "assistantTokens": 15687,
+            "usage": {
+              "inputTokens": 469552,
+              "outputTokens": 19589,
+              "totalTokens": 489141
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 420,
+        "val": null
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 420,
+        "val": {
+          "turns": 1,
+          "steps": 42,
+          "llmMs": 2142576,
+          "toolMs": 488655,
+          "ttftMs": 1476063,
+          "ttftSteps": 42,
+          "decodeMs": 666513,
+          "decodeTokens": 35577,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 420,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 5,
+              "prompt": "You are researching NVIDIA Dynamo (open-source da…",
+              "response": "I have gathered comprehensive primary-source material. Here is my full report. --- # NVIDIA Dynamo — Performance, Sched…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 420,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 420,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 9495228,
+            "outputTokens": 35577,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 42,
+            "buckets": {
+              "uncachedInputTokens": 469552,
+              "outputTokens": 19589,
+              "cacheReadTokens": 0,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 420,
+        "val": {
+          "surfaceTokens": 457186,
+          "contextWindow": 1000000,
+          "pressureTokens": 469552,
+          "sampledSurfaceTokens": 441499
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 420,
+        "val": "You are researching NVIDIA Dynamo"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 420,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 420,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 420,
+        "val": "standard"
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 420,
+        "val": {
+          "lastUsed": {
+            "provider": "smartwin-test",
+            "model": "deepseek-v4.1-flash-nvfp4"
+          },
+          "pending": null
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 420,
+        "val": "/Users/ceither/Documents/Dynamo"
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 420,
+        "val": {
+          "systems": [
+            {
+              "seq": 8,
+              "tokens": 1544
+            }
+          ],
+          "surfaceTokens": 457186,
+          "breakdown": {
+            "systemTokens": 1544,
+            "toolsTokens": 7898,
+            "messageTokens": 455642
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 420,
+        "val": {
+          "first": {
+            "seq": 9,
+            "text": "You are researching NVIDIA Dynamo (open-source datacenter-scale LLM inference framework, https://github.com/ai-dynamo/dynamo, docs https://docs.nvidia.com/dynamo/). Use web_search and web_fetch extensively. Today is 2026-12-01.\n\nYOUR SCOPE: **Performance numbers, scheduling/planner, and operations.** Specifically:\n1. All published benchmark numbers for Dynamo, with the exact hardware, model, backend, and workload for each: e.g. DeepSeek-R1 throughput on GB200 NVL72 / B200 / H200 (tokens/s per GPU), the famous \"up to 30x\" or \"up to 7x\" claims and what they exactly compare, MoE model gains, Llama model gains, TTFT and ITL/latency numbers, QPS, cost-per-token improvements. Be very careful to state exactly what each multiplier compares (vs. baseline, vs. TensorRT-LLM, vs. vLLM, disaggregated vs. aggregated).\n2. Dynamo Planner / SLA-based planner: what it does (GPU autoscaling, worker scaling, disagg ratio planning, prefill:decode ratio, SLA-driven, bottleneck detection, use of a performance model/interpolator), how it is configured, and the planner's algorithm/intro blog.\n3. Dynamo Smart Router / KV router vs. round-robin / random / least-loaded load balancing: benchmark comparisons, cache hit rates.\n4. Hardware/software requirements: supported GPUs (Hopper H100/H200, Blackwell B200/GB200/GB300, RTX?), CUDA/driver versions, supported OS, container images, supported inference backends and their versions (TensorRT-LLM, vLLM, SGLang, plus others like MLC/TRT native), and supported models (Llama, DeepSeek, Qwen, GPT-OSS, MoE models...).\n5. Model Express / model loading and weight streaming features, if present.\n6. Observability: metrics (Prometheus), Grafana dashboards, tracing (OpenTelemetry), logging, and the Dynamo dashboard if any.\n7. Production adopters, ecosystem partners, and real deployments mentioned by NVIDIA.\n\nReturn detailed structured markdown. Cite source URLs in parentheses for every claim and every number. Include verbatim quotes for headline claims. Mark uncertain items as \"uncertain\". Prefer NVIDIA official technical blogs, docs, and the GitHub repo. Do not invent numbers.\nYour final answer is delivered automatically if your parent is still online. Include the result and relevant evidence in that answer; the parent does not receive your full transcript, tool output, or reasoning. If your last action is a message to your parent, the completion notice omits your final answer; include the result and relevant evidence in that message."
+          },
+          "count": 1,
+          "lastSeq": 9
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 420,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 420,
+        "val": {
+          "preset": "danger-full-access",
+          "sandbox": "danger-full-access",
+          "approval": "never",
+          "seeded": false
+        }
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 420,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 420,
+        "val": {
+          "descriptorSeen": true,
+          "settledMs": 2311904,
+          "lastTurnCompleted": true
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 420,
+        "val": {
+          "identity": {
+            "mode": "continuable",
+            "label": "Dynamo performance research",
+            "seq": 0
+          }
+        }
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 420,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "a5b170ba-3d73-442c-840f-267ab58d01b8",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "timeContext": {
+        "ver": 3,
+        "seq": 420,
+        "val": {
+          "lastMessageTime": 1796096995828,
+          "lastInjectionTime": 1796096662778,
+          "lastTurnInjectionTime": null,
+          "browserTurn": 1,
+          "browserTimeZones": []
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 420,
+        "val": null
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 420,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 420,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "conversationContinuation": {
+        "ver": 4,
+        "seq": 420,
+        "val": {
+          "admitted": false,
+          "failedAttempt": false,
+          "ending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 420,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1796094684020
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 420,
+        "val": null
+      }
+    }
+  }
+}

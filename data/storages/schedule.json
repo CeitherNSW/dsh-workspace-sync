@@ -1,0 +1,71 @@
+{
+  "unit": {
+    "name": "schedule",
+    "version": 2
+  },
+  "global": null,
+  "tables": {
+    "tasks": {
+      "schedule-0467f8cd-4702-4208-8670-148af17e729c": {
+        "record": {
+          "id": "schedule-0467f8cd-4702-4208-8670-148af17e729c",
+          "kind": "rrule",
+          "title": "巡检 GLM 服务端口状态",
+          "prompt": "执行 GLM 链路每日巡检（标准三步，不消耗对话配额）。工作目录 /Users/ceither/Documents/ServerTest，参考 操作手册.md §4/§5。\n\n三步检查：\n1) lsof -nP -iTCP:18080 -sTCP:LISTEN —— 期望 node 进程在 127.0.0.1:18080 监听；\n2) curl -s --max-time 3 http://127.0.0.1:18080/__health —— 期望 {\"ok\":true,\"upstream\":\"121.12.80.69:31947\",\"servername\":\"tokenworks.sicoreai.com\"}；\n3) KEY=$(python3 -c \"import yaml,os;print(yaml.safe_load(open(os.path.expanduser('~/.dsh/.credentials.yaml')))['refs']['SMARTWIN_TEST_API_KEY'])\") 然后 curl -s --max-time 15 http://127.0.0.1:18080/api/v1/models -H \"Authorization: Bearer $KEY\" —— 期望 JSON 含 glm-5.3-flash-nvfp4（验证上游与固定证书；不要发 chat/completions）。\n\n结果处理：把一行摘要（本地时间戳 + 三步各自 pass/fail + 关键输出片段）追加到 bench/agents/health_log.md（无则创建）。\n全部通过：只回复一行「🟢 GLM 链路正常：18080 监听 / __health / 上游 models 均通过」，不展开。\n任一步失败：明确指出挂在第几步并附原始错误输出，按 操作手册.md §5 给出对应排查建议（第1步挂→./proxy/install-proxy.sh status 再 install；第2步正常但第3步挂→先 curl -k https://121.12.80.69:31947/api/v1/models 判断上游，再 ./fix-provider.sh check 重导证书；502 inference_unavailable→上游冷启动，等 15–30 分钟）。只提醒与给建议，不要擅自重启服务或改动配置。",
+          "rrule": "DTSTART;TZID=Asia/Shanghai:20261127T093000\nRRULE:FREQ=DAILY",
+          "scheduledAt": "2026-12-02T01:30:00.000Z"
+        },
+        "involvedSessionIds": [
+          "session-8187b3a0-aab0-490b-89f7-fc0eec2007e0"
+        ],
+        "status": "paused",
+        "createdAt": "2026-11-27T02:03:13.440Z",
+        "updatedAt": "2026-12-01T02:52:15.348Z",
+        "target": {
+          "kind": "session",
+          "sessionId": "session-8187b3a0-aab0-490b-89f7-fc0eec2007e0"
+        },
+        "lastDelivery": {
+          "scheduledAt": "2026-12-01T01:30:00.000Z",
+          "deliveredAt": "2026-12-01T01:30:00.165Z",
+          "messageId": "b38cd3a5-0b91-48f4-af85-3ff4534d1e3d",
+          "targetSessionId": "session-8187b3a0-aab0-490b-89f7-fc0eec2007e0"
+        },
+        "deliveryHistory": {
+          "records": [
+            {
+              "scheduledAt": "2026-11-28T01:30:00.000Z",
+              "deliveredAt": "2026-11-28T01:38:15.709Z",
+              "messageId": "bf8fe055-85d1-4b7c-a44d-2a24fccaf909",
+              "targetSessionId": "session-8187b3a0-aab0-490b-89f7-fc0eec2007e0",
+              "prompt": "执行 GLM 链路每日巡检（标准三步，不消耗对话配额）。工作目录 /Users/ceither/Documents/ServerTest，参考 操作手册.md §4/§5。\n\n三步检查：\n1) lsof -nP -iTCP:18080 -sTCP:LISTEN —— 期望 node 进程在 127.0.0.1:18080 监听；\n2) curl -s --max-time 3 http://127.0.0.1:18080/__health —— 期望 {\"ok\":true,\"upstream\":\"121.12.80.69:31947\",\"servername\":\"tokenworks.sicoreai.com\"}；\n3) KEY=$(python3 -c \"import yaml,os;print(yaml.safe_load(open(os.path.expanduser('~/.dsh/.credentials.yaml')))['refs']['SMARTWIN_TEST_API_KEY'])\") 然后 curl -s --max-time 15 http://127.0.0.1:18080/api/v1/models -H \"Authorization: Bearer $KEY\" —— 期望 JSON 含 glm-5.3-flash-nvfp4（验证上游与固定证书；不要发 chat/completions）。\n\n结果处理：把一行摘要（本地时间戳 + 三步各自 pass/fail + 关键输出片段）追加到 bench/agents/health_log.md（无则创建）。\n全部通过：只回复一行「🟢 GLM 链路正常：18080 监听 / __health / 上游 models 均通过」，不展开。\n任一步失败：明确指出挂在第几步并附原始错误输出，按 操作手册.md §5 给出对应排查建议（第1步挂→./proxy/install-proxy.sh status 再 install；第2步正常但第3步挂→先 curl -k https://121.12.80.69:31947/api/v1/models 判断上游，再 ./fix-provider.sh check 重导证书；502 inference_unavailable→上游冷启动，等 15–30 分钟）。只提醒与给建议，不要擅自重启服务或改动配置。"
+            },
+            {
+              "scheduledAt": "2026-11-29T01:30:00.000Z",
+              "deliveredAt": "2026-11-29T01:38:03.086Z",
+              "messageId": "a1aecd2b-f6fa-484d-b004-a6e62854c81d",
+              "targetSessionId": "session-8187b3a0-aab0-490b-89f7-fc0eec2007e0",
+              "prompt": "执行 GLM 链路每日巡检（标准三步，不消耗对话配额）。工作目录 /Users/ceither/Documents/ServerTest，参考 操作手册.md §4/§5。\n\n三步检查：\n1) lsof -nP -iTCP:18080 -sTCP:LISTEN —— 期望 node 进程在 127.0.0.1:18080 监听；\n2) curl -s --max-time 3 http://127.0.0.1:18080/__health —— 期望 {\"ok\":true,\"upstream\":\"121.12.80.69:31947\",\"servername\":\"tokenworks.sicoreai.com\"}；\n3) KEY=$(python3 -c \"import yaml,os;print(yaml.safe_load(open(os.path.expanduser('~/.dsh/.credentials.yaml')))['refs']['SMARTWIN_TEST_API_KEY'])\") 然后 curl -s --max-time 15 http://127.0.0.1:18080/api/v1/models -H \"Authorization: Bearer $KEY\" —— 期望 JSON 含 glm-5.3-flash-nvfp4（验证上游与固定证书；不要发 chat/completions）。\n\n结果处理：把一行摘要（本地时间戳 + 三步各自 pass/fail + 关键输出片段）追加到 bench/agents/health_log.md（无则创建）。\n全部通过：只回复一行「🟢 GLM 链路正常：18080 监听 / __health / 上游 models 均通过」，不展开。\n任一步失败：明确指出挂在第几步并附原始错误输出，按 操作手册.md §5 给出对应排查建议（第1步挂→./proxy/install-proxy.sh status 再 install；第2步正常但第3步挂→先 curl -k https://121.12.80.69:31947/api/v1/models 判断上游，再 ./fix-provider.sh check 重导证书；502 inference_unavailable→上游冷启动，等 15–30 分钟）。只提醒与给建议，不要擅自重启服务或改动配置。"
+            },
+            {
+              "scheduledAt": "2026-11-30T01:30:00.000Z",
+              "deliveredAt": "2026-11-30T01:30:00.362Z",
+              "messageId": "1ff7b2d2-3cc2-4512-b5fb-de450e557620",
+              "targetSessionId": "session-8187b3a0-aab0-490b-89f7-fc0eec2007e0",
+              "prompt": "执行 GLM 链路每日巡检（标准三步，不消耗对话配额）。工作目录 /Users/ceither/Documents/ServerTest，参考 操作手册.md §4/§5。\n\n三步检查：\n1) lsof -nP -iTCP:18080 -sTCP:LISTEN —— 期望 node 进程在 127.0.0.1:18080 监听；\n2) curl -s --max-time 3 http://127.0.0.1:18080/__health —— 期望 {\"ok\":true,\"upstream\":\"121.12.80.69:31947\",\"servername\":\"tokenworks.sicoreai.com\"}；\n3) KEY=$(python3 -c \"import yaml,os;print(yaml.safe_load(open(os.path.expanduser('~/.dsh/.credentials.yaml')))['refs']['SMARTWIN_TEST_API_KEY'])\") 然后 curl -s --max-time 15 http://127.0.0.1:18080/api/v1/models -H \"Authorization: Bearer $KEY\" —— 期望 JSON 含 glm-5.3-flash-nvfp4（验证上游与固定证书；不要发 chat/completions）。\n\n结果处理：把一行摘要（本地时间戳 + 三步各自 pass/fail + 关键输出片段）追加到 bench/agents/health_log.md（无则创建）。\n全部通过：只回复一行「🟢 GLM 链路正常：18080 监听 / __health / 上游 models 均通过」，不展开。\n任一步失败：明确指出挂在第几步并附原始错误输出，按 操作手册.md §5 给出对应排查建议（第1步挂→./proxy/install-proxy.sh status 再 install；第2步正常但第3步挂→先 curl -k https://121.12.80.69:31947/api/v1/models 判断上游，再 ./fix-provider.sh check 重导证书；502 inference_unavailable→上游冷启动，等 15–30 分钟）。只提醒与给建议，不要擅自重启服务或改动配置。"
+            },
+            {
+              "scheduledAt": "2026-12-01T01:30:00.000Z",
+              "deliveredAt": "2026-12-01T01:30:00.165Z",
+              "messageId": "b38cd3a5-0b91-48f4-af85-3ff4534d1e3d",
+              "targetSessionId": "session-8187b3a0-aab0-490b-89f7-fc0eec2007e0",
+              "prompt": "执行 GLM 链路每日巡检（标准三步，不消耗对话配额）。工作目录 /Users/ceither/Documents/ServerTest，参考 操作手册.md §4/§5。\n\n三步检查：\n1) lsof -nP -iTCP:18080 -sTCP:LISTEN —— 期望 node 进程在 127.0.0.1:18080 监听；\n2) curl -s --max-time 3 http://127.0.0.1:18080/__health —— 期望 {\"ok\":true,\"upstream\":\"121.12.80.69:31947\",\"servername\":\"tokenworks.sicoreai.com\"}；\n3) KEY=$(python3 -c \"import yaml,os;print(yaml.safe_load(open(os.path.expanduser('~/.dsh/.credentials.yaml')))['refs']['SMARTWIN_TEST_API_KEY'])\") 然后 curl -s --max-time 15 http://127.0.0.1:18080/api/v1/models -H \"Authorization: Bearer $KEY\" —— 期望 JSON 含 glm-5.3-flash-nvfp4（验证上游与固定证书；不要发 chat/completions）。\n\n结果处理：把一行摘要（本地时间戳 + 三步各自 pass/fail + 关键输出片段）追加到 bench/agents/health_log.md（无则创建）。\n全部通过：只回复一行「🟢 GLM 链路正常：18080 监听 / __health / 上游 models 均通过」，不展开。\n任一步失败：明确指出挂在第几步并附原始错误输出，按 操作手册.md §5 给出对应排查建议（第1步挂→./proxy/install-proxy.sh status 再 install；第2步正常但第3步挂→先 curl -k https://121.12.80.69:31947/api/v1/models 判断上游，再 ./fix-provider.sh check 重导证书；502 inference_unavailable→上游冷启动，等 15–30 分钟）。只提醒与给建议，不要擅自重启服务或改动配置。"
+            }
+          ],
+          "earlierRecordsUnavailable": false,
+          "earlierRecordsPruned": false
+        }
+      }
+    }
+  }
+}

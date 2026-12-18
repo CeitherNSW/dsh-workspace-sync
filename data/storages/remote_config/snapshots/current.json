@@ -1,0 +1,1 @@
+{"version":1,"record":{"endpoint":"https://harness.deepseek.com/api/v0/config","fetchedAt":1797232187934,"configuration":{"schema_version":1,"revision":"2026-12-01T17:13:53.514702+08:00","features":{"recommended_update_channel":"stable","auto_enable_experimental_plugins":false}}}}

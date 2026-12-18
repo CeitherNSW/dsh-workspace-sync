@@ -1,0 +1,277 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1792117938999,
+      "cwd": "/Users/ceither/Documents/deepseek-harness/default-workspace",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "title": {
+        "ver": 1,
+        "seq": 20,
+        "val": "Modbus寄存器映射由哪方提供"
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 20,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "modbus寄存器映射一般由哪方提供？"
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 20,
+        "val": {}
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 20,
+        "val": "workspace-write"
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 20,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 20,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 748,
+            "outputTokens": 1694,
+            "cacheReadTokens": 7680,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 1,
+            "buckets": {
+              "uncachedInputTokens": 748,
+              "outputTokens": 1694,
+              "cacheReadTokens": 7680,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 20,
+        "val": {
+          "surfaceTokens": 3571,
+          "contextWindow": 1000000,
+          "pressureTokens": 8428,
+          "sampledSurfaceTokens": 2577
+        }
+      },
+      "contextBreakdown": {
+        "ver": 5,
+        "seq": 20,
+        "val": {
+          "nodes": [
+            {
+              "seq": 7,
+              "heuristicTokens": 1959,
+              "system": true
+            },
+            {
+              "seq": 8,
+              "heuristicTokens": 13,
+              "system": false
+            },
+            {
+              "seq": 9,
+              "heuristicTokens": 133,
+              "system": false
+            },
+            {
+              "seq": 10,
+              "heuristicTokens": 472,
+              "system": false
+            },
+            {
+              "seq": 18,
+              "heuristicTokens": 994,
+              "system": false
+            }
+          ],
+          "breakdown": {
+            "systemTokens": 1959,
+            "toolsTokens": 6112,
+            "messageTokens": 1612
+          }
+        }
+      },
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 20,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 6,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 19
+          },
+          "lastTurn": 1
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 20,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 20,
+        "val": {
+          "turns": 1,
+          "steps": 1,
+          "llmMs": 13510,
+          "toolMs": 0,
+          "ttftMs": 839,
+          "ttftSteps": 1,
+          "decodeMs": 12671,
+          "decodeTokens": 1694,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 20,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "modbus寄存器映射一般由哪方提供？",
+              "response": "**一句话结论：默认由“从站设备”（现场仪表/PLC/变频器等）的制造商提供，随设备附带的《Modbus 通信协议说明书》或“点表（寄存器映射表）”就是它。** 原因：Modbus 规范（MODBUS Application Protoc…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 20,
+        "val": "standard"
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 20,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "subagentCatalog": {
+        "ver": 3,
+        "seq": 20,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 20,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 20,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 4,
+        "seq": 20,
+        "val": {
+          "id": "session-cc167358-a60d-4664-9f06-eb61feb79934",
+          "members": [],
+          "tasks": [],
+          "messages": [],
+          "delivered": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 20,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": false
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 20,
+        "val": null
+      },
+      "plan": {
+        "ver": 3,
+        "seq": 20,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 20,
+        "val": null
+      },
+      "modelSelection": {
+        "ver": 2,
+        "seq": 20,
+        "val": {
+          "lastUsed": {
+            "provider": "deepseek-official",
+            "model": "deepseek-flash",
+            "reasoningEffort": "max"
+          },
+          "pending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 20,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1792117952559
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 20,
+        "val": null
+      }
+    }
+  }
+}

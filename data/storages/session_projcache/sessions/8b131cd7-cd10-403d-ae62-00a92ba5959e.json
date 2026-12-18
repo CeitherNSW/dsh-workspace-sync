@@ -1,0 +1,286 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1792390186196,
+      "cwd": "/Users/ceither/Documents/FactoryEvolve",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "title": {
+        "ver": 1,
+        "seq": 850,
+        "val": "你是日文技术文档翻译专员。"
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 850,
+        "val": {
+          "first": {
+            "seq": 9,
+            "text": "你是日文技术文档翻译专员。工作目录：/Users/ceither/Documents/FactoryEvolve（所有路径相对此目录）。\n\n## 任务\n把 ＰＡＮＡ製ＣＯＧ－通信データ仕様案（2017/03/27，共 6 页）翻译为简体中文，写入 fragments/frag_T6.md。\n\n## 先做三件事\n1. 读取 work/pana_translate/TRANSLATION_GUIDE.md（强制术语表+格式规则）\n2. 读取 work/pana_translate/OUTLINE.md 的「三、各片段标题与内容要求 → T6」部分\n3. 用 team_task_get 读取 task-6，然后 team_task_update(action=\"claim\", expected_revision=当前revision) 认领任务\n\n## 输入材料\n- 源文本：work/pana_translate/src/doc3_p01.txt ～ doc3_p06.txt\n- 页面截图 150dpi：work/pana_translate/pages/p3-1.png ～ p3-6.png。**p2 表格很宽、p6 表极宽，列对齐必须对照截图**，用 read_image 查看。\n- 输出：work/pana_translate/fragments/frag_T6.md\n\n## 内容与要求\n标题结构：\n### Equipment → Master PLC 发送数据（Bit 区）      ← p1\n### Equipment → Master PLC 发送数据（Word 区）     ← p2\n### Master PLC → Equipment 发送数据（Bit 区）      ← p3\n### Master PLC → Equipment 发送数据（Word 区）     ← p4\n### 【配方数据】（SV）                              ← p5\n### 【工艺数据】（PV）                              ← p6\n\n细则：\n1. p1–p4 四张表逐行译出：Type 列（Report to MPLC、ACK to MPLC、Command to EQP 等）、Item、Area、Size、地址列（COG 0200/1200/2000/4000 等）；Total Bit / Sub Total 行保留；行右侧“・・・・・”后的说明文字全部译出；表下注释（如“↑状態通知用 / ↓Handshake用”“Master-PLC(MPLC)側の稼働中信号”“材料供給場所番号を通知するので、材料情報を返信ください。”“応答の同定に使用します。”“Location No.を元に、交換可否を応答する。”等）译出。\n2. p4 表头原文写作 “Master PLC -> Equipment 送信データ(Bit Area)” 但内容为 Word 区（Link Word）。按原文译出标题，并在表格前加：> 译注：原文表头写作 Bit Area，实际内容为 Word 区（Link Word），疑为原文笔误。\n3. p5：47 行配方数据表逐行译出（No. / 报告数据 Item Name / Data Type / Data Size[word] / 值单位 Value Unit / Min / Max / Example / Description）；表下 2 条 ※ 注释；“FPX005CG (Left to Right flow) Head No. in the Process Data…” 图内文字译出。插入标记 <!-- FIG:fig10_head_layout_005cg -->。\n4. p6：工艺数据表全部行（0.1–0.4、1.01–1.26、2.01、2.02、7.25、7.26，含 Description 中的中文说明）；4 条 ※ 注释；“Bonding Position No. Sample”“Head No. in the Process Data”“Process Flow”方向等图内文字译出。插入标记 <!-- FIG:fig11_head_layout_photos -->。\n5. 只写 ### / #### 标题；每页开头加 <!-- 原文件 pN -->；不得残留假名；地址/标识符原样保留。\n\n## 自检\n- grep -P \"[\\x{3040}-\\x{30ff}]\" 无输出\n- 各表行数与源一致（p5=47 行，p6 全部行）\n\n## 完成后\n1. team_task_update(action=\"complete\") 完成任务\n2. send_message 向 lead 报告：片段文件、覆盖页、各表行数、疑点。\n\n注意：只允许写 work/pana_translate/fragments/frag_T6.md；不要修改其他文件。"
+          },
+          "count": 1,
+          "lastSeq": 9
+        }
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 850,
+        "val": {}
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 850,
+        "val": "danger-full-access"
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 850,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 850,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 120045,
+            "outputTokens": 140783,
+            "cacheReadTokens": 15992320,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 108,
+            "buckets": {
+              "uncachedInputTokens": 188,
+              "outputTokens": 790,
+              "cacheReadTokens": 257792,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 850,
+        "val": {
+          "surfaceTokens": 148272,
+          "contextWindow": 1000000,
+          "pressureTokens": 257980,
+          "sampledSurfaceTokens": 147799
+        }
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 850,
+        "val": {
+          "systems": [
+            {
+              "seq": 8,
+              "tokens": 1870
+            }
+          ],
+          "surfaceTokens": 148272,
+          "breakdown": {
+            "systemTokens": 1870,
+            "toolsTokens": 7836,
+            "messageTokens": 146402
+          }
+        }
+      },
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 850,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 846,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 849
+          },
+          "lastTurn": 1
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 850,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 850,
+        "val": {
+          "turns": 1,
+          "steps": 108,
+          "llmMs": 677847,
+          "toolMs": 176667,
+          "ttftMs": 133399,
+          "ttftSteps": 108,
+          "decodeMs": 544448,
+          "decodeTokens": 140783,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 850,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 5,
+              "prompt": "你是日文技术文档翻译专员。工作目录：/Users/ceither/Documents/Factor…",
+              "response": "T6 翻译任务已完成并交付。以下是最终摘要： ## 交付物 `work/pana_translate/fragments/frag_T6.md`（296 行，约 14.2K 字符）——doc3《通信数据规格案》p1–p6 全 6 页简体中…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 850,
+        "val": "standard"
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 850,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 850,
+        "val": {
+          "preset": "auto",
+          "sandbox": "danger-full-access",
+          "approval": "never",
+          "seeded": false
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 850,
+        "val": "/Users/ceither/Documents/FactoryEvolve"
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 850,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 850,
+        "val": {
+          "descriptorSeen": true,
+          "settledMs": 838454,
+          "lastTurnCompleted": true
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 850,
+        "val": {
+          "identity": {
+            "mode": "continuable",
+            "label": "Translate doc3 (COG communication data spec draft, 6 pages)",
+            "seq": 0
+          }
+        }
+      },
+      "agentTeam": {
+        "ver": 4,
+        "seq": 850,
+        "val": {
+          "id": "8b131cd7-cd10-403d-ae62-00a92ba5959e",
+          "members": [],
+          "tasks": [],
+          "messages": [],
+          "delivered": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "timeContext": {
+        "ver": 2,
+        "seq": 850,
+        "val": {
+          "lastMessageTime": 1792391024669,
+          "lastInjectionTime": 1792390803506,
+          "lastTurnInjectionTime": null
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 850,
+        "val": null
+      },
+      "plan": {
+        "ver": 3,
+        "seq": 850,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 850,
+        "val": null
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 850,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "modelSelection": {
+        "ver": 2,
+        "seq": 850,
+        "val": {
+          "lastUsed": {
+            "provider": "deepseek-official",
+            "model": "deepseek-flash",
+            "reasoningEffort": "max"
+          },
+          "pending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 850,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1792390186230
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 850,
+        "val": null
+      }
+    }
+  }
+}

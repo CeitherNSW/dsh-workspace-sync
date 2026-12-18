@@ -1,0 +1,279 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1794227672980,
+      "cwd": "/Users/ceither/Documents/FactoryEvolve",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "title": {
+        "ver": 1,
+        "seq": 378,
+        "val": "立绘文档工作项格式修改"
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 378,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "11.10立绘.pptx中第9页是按照日期写的，太像流水账，改为第11页按照工作项纪录的格式"
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 378,
+        "val": {}
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 378,
+        "val": "workspace-write"
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 378,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 378,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 39309,
+            "outputTokens": 42066,
+            "cacheReadTokens": 2292736,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 43,
+            "buckets": {
+              "uncachedInputTokens": 257,
+              "outputTokens": 56,
+              "cacheReadTokens": 86784,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 378,
+        "val": {
+          "surfaceTokens": 52450,
+          "contextWindow": 1000000,
+          "pressureTokens": 87041,
+          "sampledSurfaceTokens": 52416
+        }
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 378,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 1870
+            }
+          ],
+          "surfaceTokens": 52450,
+          "breakdown": {
+            "systemTokens": 1870,
+            "toolsTokens": 7836,
+            "messageTokens": 50580
+          }
+        }
+      },
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 378,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 370,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 376
+          },
+          "lastTurn": 1
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 378,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 378,
+        "val": {
+          "turns": 1,
+          "steps": 43,
+          "llmMs": 485189,
+          "toolMs": 51485,
+          "ttftMs": 269355,
+          "ttftSteps": 43,
+          "decodeMs": 215834,
+          "decodeTokens": 42066,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 378,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "11.10立绘.pptx中第9页是按照日期写的，太像流水账，改为第11页按照工作项纪录的格式",
+              "response": "已交付 **11.10例会.pptx**（见文件卡片）。如需进一步调整工作项划分（例如拆成 5 个工作项）或把第 9 页标题区也统一成第 11 页的全幅表格样式，随时说。"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 378,
+        "val": "standard"
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 378,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 378,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": false
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 378,
+        "val": "/Users/ceither/Documents/FactoryEvolve"
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 378,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 378,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 378,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 4,
+        "seq": 378,
+        "val": {
+          "id": "session-93038a1b-8dd9-4e69-a361-8dc6208237e5",
+          "members": [],
+          "tasks": [],
+          "messages": [],
+          "delivered": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "timeContext": {
+        "ver": 2,
+        "seq": 378,
+        "val": {
+          "lastMessageTime": 1794228305166,
+          "lastInjectionTime": 1794227768145,
+          "lastTurnInjectionTime": null
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 378,
+        "val": null
+      },
+      "plan": {
+        "ver": 3,
+        "seq": 378,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 378,
+        "val": null
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 378,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "modelSelection": {
+        "ver": 2,
+        "seq": 378,
+        "val": {
+          "lastUsed": {
+            "provider": "deepseek-official",
+            "model": "deepseek-flash",
+            "reasoningEffort": "high"
+          },
+          "pending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 378,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1794227768144
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 378,
+        "val": null
+      }
+    }
+  }
+}

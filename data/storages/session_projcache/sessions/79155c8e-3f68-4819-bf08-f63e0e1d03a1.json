@@ -1,0 +1,335 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1794884367374,
+      "cwd": "/Users/ceither/Documents/ServerTest",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 43,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 45
+          },
+          "lastTurn": 1
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 46,
+        "val": "workspace-write"
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 46,
+        "val": {
+          "policy": "never",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "headerSeq": 12,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 12,
+            "assistantTokens": 195,
+            "usage": {
+              "inputTokens": 660,
+              "outputTokens": 310,
+              "totalTokens": 10186,
+              "cacheReadTokens": 9216
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 46,
+        "val": null
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 46,
+        "val": {
+          "turns": 1,
+          "steps": 4,
+          "llmMs": 16885,
+          "toolMs": 1924,
+          "ttftMs": 7732,
+          "ttftSteps": 4,
+          "decodeMs": 9153,
+          "decodeTokens": 839,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "你是被创建来测试 DSH harness（DeepSeek Harness）子代理能力的探针。请依…",
+              "response": "自检完成，结果如下： 1. **bash 基础命令** ✅：`Tue Nov 17 10:59:34 CST 2026`；pwd=`/Users/ceither/Documents/ServerTest`；node `v24.3.0`；P…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 11169,
+            "outputTokens": 839,
+            "cacheReadTokens": 27648,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 4,
+            "buckets": {
+              "uncachedInputTokens": 660,
+              "outputTokens": 310,
+              "cacheReadTokens": 9216,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 46,
+        "val": {
+          "surfaceTokens": 3854,
+          "contextWindow": 200000,
+          "pressureTokens": 9876,
+          "sampledSurfaceTokens": 3659
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 46,
+        "val": "你是被创建来测试 DSH harness（D"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 46,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 46,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 46,
+        "val": "standard"
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 46,
+        "val": {
+          "lastUsed": {
+            "provider": "smartwin-test",
+            "model": "glm53-flash-nvfp4"
+          },
+          "pending": null
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 46,
+        "val": "/Users/ceither/Documents/ServerTest"
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 46,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 1779
+            }
+          ],
+          "surfaceTokens": 3854,
+          "breakdown": {
+            "systemTokens": 1779,
+            "toolsTokens": 8582,
+            "messageTokens": 2075
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 46,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "你是被创建来测试 DSH harness（DeepSeek Harness）子代理能力的探针。请依次执行以下自检，然后把结果整理成紧凑的清单返回（这是你给父代理的最终回复，请一次回复包含全部结果）：\n\n1. 运行 bash 命令：`date && pwd && node --version && python3 --version`，报告输出。\n2. 用 glob 工具查找 /Users/ceither/Documents/ServerTest 下所有 .md 文件，报告数量和文件名。\n3. 用 todo_write 建一个含 3 项的小清单（内容随意，如 步骤A/B/C），然后立即全部标记 completed，报告是否成功。\n4. 用 web_fetch 抓取 https://example.com ，报告返回的 HTTP 状态和页面标题文字。\n5. 运行 bash：`python3 -c \"print(2**64)\"`，确认可以执行计算。\n6. 报告你当前的名字（list_agents 里你自己的路径名）和你的状态。\n\n注意：全程不要修改任何工作区文件（只允许 /tmp 下临时操作）。最终回复用中文，条目化，尽量简短。\nYour final answer is delivered automatically if your parent is still online. Include the result and relevant evidence in that answer; the parent does not receive your full transcript, tool output, or reasoning. If your last action is a message to your parent, the completion notice omits your final answer; include the result and relevant evidence in that message."
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 46,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "preset": null,
+          "sandbox": "workspace-write",
+          "approval": "never",
+          "seeded": false
+        }
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 46,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 46,
+        "val": {
+          "descriptorSeen": true,
+          "settledMs": 17864,
+          "lastTurnCompleted": true
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "identity": {
+            "mode": "continuable",
+            "label": "Harness 并发与工具调用能力自测",
+            "seq": 0
+          }
+        }
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 46,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "79155c8e-3f68-4819-bf08-f63e0e1d03a1",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "timeContext": {
+        "ver": 3,
+        "seq": 46,
+        "val": {
+          "lastMessageTime": 1794884385256,
+          "lastInjectionTime": 1794884367435,
+          "lastTurnInjectionTime": null,
+          "browserTurn": 1,
+          "browserTimeZones": []
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 46,
+        "val": [
+          {
+            "content": "步骤A：环境自检",
+            "status": "completed"
+          },
+          {
+            "content": "步骤B：文件探测",
+            "status": "completed"
+          },
+          {
+            "content": "步骤C：汇总报告",
+            "status": "completed"
+          }
+        ]
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 46,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 46,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "conversationContinuation": {
+        "ver": 4,
+        "seq": 46,
+        "val": {
+          "admitted": false,
+          "failedAttempt": false,
+          "ending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 46,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1794884367434
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 46,
+        "val": null
+      }
+    }
+  }
+}

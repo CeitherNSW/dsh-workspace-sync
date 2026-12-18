@@ -1,0 +1,299 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1794377034611,
+      "cwd": "/Users/ceither/Documents/deepseek-harness/default-workspace",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 323,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 318,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 321
+          },
+          "lastTurn": 1
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 323,
+        "val": "workspace-write"
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 323,
+        "val": {
+          "policy": "ask",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 323,
+        "val": {
+          "headerSeq": 12,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 12,
+            "assistantTokens": 793,
+            "usage": {
+              "inputTokens": 160,
+              "outputTokens": 1668,
+              "cacheReadTokens": 84864,
+              "cacheWriteTokens": 0,
+              "totalTokens": 86692
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 323,
+        "val": null
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 323,
+        "val": {
+          "turns": 1,
+          "steps": 40,
+          "llmMs": 241923,
+          "toolMs": 266054,
+          "ttftMs": 39529,
+          "ttftSteps": 40,
+          "decodeMs": 202394,
+          "decodeTokens": 39139,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 323,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "/Downloads目录下有XTD-E181-A1液晶项目软件BOM工时明细表_20261111.…",
+              "response": "已完成。A1 现在的内容以 B1 为蓝本逐条重建，只把 UI/UE 中不适用于 A1 的部分剔除；车模的 20 小时保留下来，没有被完全删除。 **工时变化：679 小时变为 2502 小时** | | A1 原表 | 重建后 A1 |…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 323,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 323,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 41773,
+            "outputTokens": 39139,
+            "cacheReadTokens": 2299520,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 40,
+            "buckets": {
+              "uncachedInputTokens": 160,
+              "outputTokens": 1668,
+              "cacheReadTokens": 84864,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 323,
+        "val": {
+          "surfaceTokens": 48394,
+          "contextWindow": 1048576,
+          "pressureTokens": 85024,
+          "sampledSurfaceTokens": 47601
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 323,
+        "val": "E181 A1项目BOM重新编辑"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 323,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 323,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 323,
+        "val": "standard"
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 323,
+        "val": {
+          "lastUsed": {
+            "provider": "deepseek-official",
+            "model": "deepseek-flash"
+          },
+          "pending": null
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 323,
+        "val": "/Users/ceither/Documents/deepseek-harness/default-workspace"
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 323,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 1452
+            }
+          ],
+          "surfaceTokens": 48394,
+          "breakdown": {
+            "systemTokens": 1452,
+            "toolsTokens": 7634,
+            "messageTokens": 46942
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 323,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "/Downloads目录下有XTD-E181-A1液晶项目软件BOM工时明细表_20261111.xlsx和XTD-E181-B1液晶项目软件BOM工时明细表_20261111.xlsx两份BOM，他们都是从E181的基础上衍生的，B1的BOM写的比较清晰，包含所有变更项，A1的变更项相较与B1少了UI/UE，帮我重新编辑A1的BOM"
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 323,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 323,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": false
+        }
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 323,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 323,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 323,
+        "val": {}
+      },
+      "timeContext": {
+        "ver": 3,
+        "seq": 323,
+        "val": {
+          "lastMessageTime": 1794377690621,
+          "lastInjectionTime": 1794377182130,
+          "lastTurnInjectionTime": null,
+          "browserTurn": 1,
+          "browserTimeZones": [
+            "Asia/Shanghai"
+          ]
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 323,
+        "val": null
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 323,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 323,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 323,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1794377182129
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 323,
+        "val": null
+      }
+    }
+  }
+}

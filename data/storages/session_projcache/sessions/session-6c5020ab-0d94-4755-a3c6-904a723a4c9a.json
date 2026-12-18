@@ -1,0 +1,291 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1793859825104,
+      "cwd": "/Users/ceither/Documents/deepseek-harness/default-workspace",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "title": {
+        "ver": 1,
+        "seq": 61,
+        "val": "设计AI视觉校招面试问题"
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 61,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "校园招聘双选会，设计几个简单的前沿AI问题，偏向视觉方向"
+          },
+          "count": 3,
+          "lastSeq": 35
+        }
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 61,
+        "val": {}
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 61,
+        "val": "workspace-write"
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 61,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 61,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 13695,
+            "outputTokens": 13632,
+            "cacheReadTokens": 102400,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 3,
+            "step": 4,
+            "buckets": {
+              "uncachedInputTokens": 233,
+              "outputTokens": 268,
+              "cacheReadTokens": 23808,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 61,
+        "val": {
+          "surfaceTokens": 10180,
+          "contextWindow": 1000000,
+          "pressureTokens": 24041,
+          "sampledSurfaceTokens": 10062
+        }
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 61,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 1870
+            }
+          ],
+          "surfaceTokens": 10180,
+          "breakdown": {
+            "systemTokens": 1870,
+            "toolsTokens": 7836,
+            "messageTokens": 8310
+          }
+        }
+      },
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 61,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 56,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 59
+          },
+          "lastTurn": 3
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 61,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 61,
+        "val": {
+          "turns": 3,
+          "steps": 6,
+          "llmMs": 83778,
+          "toolMs": 83,
+          "ttftMs": 7992,
+          "ttftSteps": 6,
+          "decodeMs": 75786,
+          "decodeTokens": 13632,
+          "lastTurn": 3,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 61,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "校园招聘双选会，设计几个简单的前沿AI问题，偏向视觉方向",
+              "response": "# 双选会视觉方向前沿 AI 快筛题 **出题思路**：双选会现场时间碎片化，所以每人不挪地方只聊 5–8 分钟。题目要做成“一句话问、三层答案能分层”的结构，不考公式推导，只考三件事：**概念准不准、有没有边界感、能不能落到工程上**。…"
+            },
+            {
+              "turn": 2,
+              "seq": 23,
+              "prompt": "其他部分也需要一些问题附带简单答案",
+              "response": "> 下面的题目按“非视觉方向”补充，格式统一为“一句话问法 + 简答”，方便现场直接看答案。视觉那一份已经有答案要点，这里不再重复；如果遇到跨方向的候选人，就从对应方向里挑 3 道题，足够聊 5–8 分钟。 ## 一、大模型与 NLP *…"
+            },
+            {
+              "turn": 3,
+              "seq": 32,
+              "prompt": "导一个markdown",
+              "response": "已导出：[校园招聘双选会AI快筛题库.md](校园招聘双选会AI快筛题库.md)（252 行，13 KB）。 内容结构： - **使用说明** — 选题节奏：每人 5–8 分钟，按方向选 3 道题递进。 - **第一部分：视觉方向** —…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 61,
+        "val": "standard"
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 61,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 61,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": false
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 61,
+        "val": "/Users/ceither/Documents/deepseek-harness/default-workspace"
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 61,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 61,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 61,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 4,
+        "seq": 61,
+        "val": {
+          "id": "session-6c5020ab-0d94-4755-a3c6-904a723a4c9a",
+          "members": [],
+          "tasks": [],
+          "messages": [],
+          "delivered": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "timeContext": {
+        "ver": 2,
+        "seq": 61,
+        "val": {
+          "lastMessageTime": 1793860064039,
+          "lastInjectionTime": 1793859853004,
+          "lastTurnInjectionTime": null
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 61,
+        "val": null
+      },
+      "plan": {
+        "ver": 3,
+        "seq": 61,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 61,
+        "val": null
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 61,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "modelSelection": {
+        "ver": 2,
+        "seq": 61,
+        "val": {
+          "lastUsed": {
+            "provider": "deepseek-official",
+            "model": "deepseek-flash",
+            "reasoningEffort": "high"
+          },
+          "pending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 61,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1793860042089
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 61,
+        "val": null
+      }
+    }
+  }
+}

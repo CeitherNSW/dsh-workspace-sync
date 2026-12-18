@@ -1,0 +1,299 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1794227240274,
+      "cwd": "/Users/ceither/Documents/FactoryEvolve",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 22,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 7,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 21
+          },
+          "lastTurn": 1
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 22,
+        "val": "workspace-write"
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 22,
+        "val": {
+          "policy": "ask",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 22,
+        "val": {
+          "headerSeq": 13,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 13,
+            "assistantTokens": 4513,
+            "usage": {
+              "inputTokens": 713,
+              "outputTokens": 6281,
+              "cacheReadTokens": 8704,
+              "cacheWriteTokens": 0,
+              "totalTokens": 15698
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 22,
+        "val": null
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 22,
+        "val": {
+          "turns": 1,
+          "steps": 1,
+          "llmMs": 54218,
+          "toolMs": 0,
+          "ttftMs": 1033,
+          "ttftSteps": 1,
+          "decodeMs": 53185,
+          "decodeTokens": 6281,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 22,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 5,
+              "prompt": "约100台PLC设备做数据抛出，是选用添加板卡然后抛出数据的方案较好还是直接网线经由交换机走到服务…",
+              "response": "先说明一个前提：下面按“给每台 PLC 加通讯板卡、由 PLC 侧主动上报”来理解；如果你指的是“给服务器插采集卡”，结论会不同，我在最后单独说明。 ## 结论 **100 台这个量级，默认不建议“每台 PLC 加板卡直推”，也不建议“一…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 22,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 22,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 713,
+            "outputTokens": 6281,
+            "cacheReadTokens": 8704,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 1,
+            "buckets": {
+              "uncachedInputTokens": 713,
+              "outputTokens": 6281,
+              "cacheReadTokens": 8704,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 22,
+        "val": {
+          "surfaceTokens": 6614,
+          "contextWindow": 1048576,
+          "pressureTokens": 9417,
+          "sampledSurfaceTokens": 2101
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 22,
+        "val": "PLC数据采集方案选择"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 22,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 22,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 22,
+        "val": "standard"
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 22,
+        "val": {
+          "lastUsed": {
+            "provider": "deepseek-official",
+            "model": "deepseek-flash"
+          },
+          "pending": null
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 22,
+        "val": "/Users/ceither/Documents/FactoryEvolve"
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 22,
+        "val": {
+          "systems": [
+            {
+              "seq": 8,
+              "tokens": 1452
+            }
+          ],
+          "surfaceTokens": 6614,
+          "breakdown": {
+            "systemTokens": 1452,
+            "toolsTokens": 7634,
+            "messageTokens": 5162
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 22,
+        "val": {
+          "first": {
+            "seq": 9,
+            "text": "约100台PLC设备做数据抛出，是选用添加板卡然后抛出数据的方案较好还是直接网线经由交换机走到服务器又服务器同时进行数据获取"
+          },
+          "count": 1,
+          "lastSeq": 9
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 22,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 22,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": true
+        }
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 22,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 22,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 22,
+        "val": {}
+      },
+      "timeContext": {
+        "ver": 3,
+        "seq": 22,
+        "val": {
+          "lastMessageTime": 1794291997943,
+          "lastInjectionTime": 1794291943726,
+          "lastTurnInjectionTime": null,
+          "browserTurn": 1,
+          "browserTimeZones": [
+            "Asia/Shanghai"
+          ]
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 22,
+        "val": null
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 22,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 22,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 22,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1794291943726
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 22,
+        "val": null
+      }
+    }
+  }
+}

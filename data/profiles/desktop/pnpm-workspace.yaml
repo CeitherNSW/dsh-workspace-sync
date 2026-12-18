@@ -1,0 +1,11 @@
+packages:
+  - .
+
+nodeLinker: hoisted
+autoInstallPeers: false
+minimumReleaseAgeExclude:
+  - '@deepseek-ai/dsh-brand@0.3.0-rc.3'
+  - '@deepseek-ai/dsh-feishu@0.3.0-rc.3'
+  - '@deepseek-ai/dsh-util-values@0.3.0-rc.3'
+allowBuilds:
+  "@larksuite/cli@1.0.100": true

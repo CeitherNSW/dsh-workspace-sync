@@ -1,0 +1,352 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1795744853699,
+      "cwd": "/Users/ceither/Documents/ServerTest",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 207,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 203,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 205
+          },
+          "lastTurn": 7
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 207,
+        "val": "workspace-write"
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 207,
+        "val": {
+          "policy": "ask",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 207,
+        "val": {
+          "headerSeq": 146,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 146,
+            "assistantTokens": 191,
+            "usage": {
+              "inputTokens": 30389,
+              "outputTokens": 399,
+              "totalTokens": 30788
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 207,
+        "val": null
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 207,
+        "val": {
+          "turns": 7,
+          "steps": 23,
+          "llmMs": 409189,
+          "toolMs": 31410,
+          "ttftMs": 57853,
+          "ttftSteps": 20,
+          "decodeMs": 351336,
+          "decodeTokens": 15594,
+          "lastTurn": 7,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 207,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 5,
+              "prompt": "检查glm服务端口状态",
+              "response": "GLM 链路检查完成。**本地代理在运行，端口 18080 正常监听，上游可达**。 ## 端口与进程状态 | 项目 | 结果 | |---|---| | 监听端口 | `127.0.0.1:18080`（LISTEN，node PID…"
+            },
+            {
+              "turn": 2,
+              "seq": 73,
+              "prompt": "健康监测",
+              "response": "定时巡检已建好 ✅ **任务：巡检 GLM 服务端口状态**（`schedule-0467f8cd`） - **频率**：每天一次，首次 **明天 09:30（北京时间）** 起，之后每日同一时间（今天的 09:30 已过，顺延到明天）…"
+            },
+            {
+              "turn": 3,
+              "seq": 95,
+              "prompt": "",
+              "response": "🟢 GLM 链路正常：18080 监听 / __health / 上游 models 均通过"
+            },
+            {
+              "turn": 4,
+              "seq": 111,
+              "prompt": "",
+              "response": ""
+            },
+            {
+              "turn": 5,
+              "seq": 120,
+              "prompt": "",
+              "response": ""
+            },
+            {
+              "turn": 6,
+              "seq": 129,
+              "prompt": "",
+              "response": ""
+            },
+            {
+              "turn": 7,
+              "seq": 139,
+              "prompt": "health check",
+              "response": "均已处理完毕。 ## 最终状态 **服务本身：🟢 健康** - 18080 端口监听正常（node PID 1540，launchd `com.ceither.dsh-glm-proxy` state=running，自安装起未崩溃）…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 207,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 207,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 289894,
+            "outputTokens": 15594,
+            "cacheReadTokens": 147072,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 7,
+            "step": 9,
+            "buckets": {
+              "uncachedInputTokens": 30389,
+              "outputTokens": 399,
+              "cacheReadTokens": 0,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 207,
+        "val": {
+          "surfaceTokens": 22938,
+          "contextWindow": 1000000,
+          "pressureTokens": 30389,
+          "sampledSurfaceTokens": 22747
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 207,
+        "val": "检查 glm 服务端口状态"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 207,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 207,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 207,
+        "val": "standard"
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 207,
+        "val": {
+          "lastUsed": {
+            "provider": "smartwin-test",
+            "model": "deepseek-v4.1-flash-nvfp4"
+          },
+          "pending": null
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 207,
+        "val": "/Users/ceither/Documents/ServerTest"
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 207,
+        "val": {
+          "systems": [
+            {
+              "seq": 142,
+              "tokens": 1544
+            }
+          ],
+          "surfaceTokens": 22941,
+          "breakdown": {
+            "systemTokens": 1544,
+            "toolsTokens": 7898,
+            "messageTokens": 21397
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 207,
+        "val": {
+          "first": {
+            "seq": 9,
+            "text": "检查glm服务端口状态"
+          },
+          "count": 3,
+          "lastSeq": 143
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 207,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 207,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": false
+        }
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 207,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 207,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 207,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 207,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "session-8187b3a0-aab0-490b-89f7-fc0eec2007e0",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "timeContext": {
+        "ver": 3,
+        "seq": 207,
+        "val": {
+          "lastMessageTime": 1796093545519,
+          "lastInjectionTime": 1796093218776,
+          "lastTurnInjectionTime": null,
+          "browserTurn": 7,
+          "browserTimeZones": [
+            "Asia/Shanghai"
+          ]
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 207,
+        "val": null
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 207,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 207,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "conversationContinuation": {
+        "ver": 4,
+        "seq": 207,
+        "val": {
+          "admitted": false,
+          "failedAttempt": false,
+          "ending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 207,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1796093218776
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 207,
+        "val": null
+      }
+    }
+  }
+}

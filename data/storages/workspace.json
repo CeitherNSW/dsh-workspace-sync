@@ -1,0 +1,167 @@
+{
+  "unit": {
+    "name": "workspace",
+    "version": 2
+  },
+  "global": {
+    "initialized": true,
+    "defaultWorkspaceId": "395e9bc2-dd5e-4999-b472-93e907224140",
+    "workspaceIds": [
+      "4fc48c8e-b6a0-4828-ba85-9b9e92cf3e90",
+      "fcb23945-4db6-450c-a1fa-ad163ff9ffc2",
+      "ae428f26-4883-40d5-832f-45b58b6f0446",
+      "f3f3f712-0447-4435-9676-b2aa8906b3bb",
+      "0f71b671-5fd5-43c9-b0c7-b8e0330399a3",
+      "c5537533-3104-4388-8125-9fc4fa12e670",
+      "f8680aed-4dbb-4020-bdd2-be5c56fc959a",
+      "b5e13179-9e74-4a9f-8e27-bdc2942a85df",
+      "7be216ab-d10a-4130-8832-c0a06d5709b2",
+      "395e9bc2-dd5e-4999-b472-93e907224140"
+    ],
+    "archivedSessionIds": [],
+    "pinnedSessionIds": []
+  },
+  "tables": {
+    "workspaces": {
+      "395e9bc2-dd5e-4999-b472-93e907224140": {
+        "path": "/Users/ceither/Documents/deepseek-harness/default-workspace",
+        "title": "default-workspace",
+        "sessionIds": [
+          "session-81419bad-4d8b-4ea6-8fb9-2202b4ce3bb6",
+          "session-1422c96c-ec81-43dd-a3be-f9adc85f4a49",
+          "session-dba633ca-5c8c-456e-833a-b70bf4b96eee",
+          "session-6c5020ab-0d94-4755-a3c6-904a723a4c9a",
+          "session-4f6e46da-e3bd-4d76-ba20-4dc37de381a1",
+          "session-cba5460a-6bc0-4e07-8dde-32f15b6b6099",
+          "session-2ff0310b-1c3b-4541-bf6f-093f03aca498",
+          "session-13862c30-e8eb-4cd1-af1e-fd5e363b1ac2",
+          "session-cc167358-a60d-4664-9f06-eb61feb79934",
+          "session-b86c7ddc-15fc-451e-9e35-463bef60973a",
+          "session-9347058c-3bf9-41a7-92c4-cea9eaa41f64"
+        ],
+        "createdAt": "2026-10-13T08:46:14.945Z",
+        "updatedAt": "2026-11-25T07:54:23.867Z"
+      },
+      "7be216ab-d10a-4130-8832-c0a06d5709b2": {
+        "path": "/Users/ceither/Documents/FactoryEvolve",
+        "title": "FactoryEvolve",
+        "sessionIds": [
+          "session-9fa165c7-67c4-45f8-97fb-e90225a7b792",
+          "session-7eefee8f-52d4-4428-a62f-73b7e3c44d03",
+          "session-3aaa413c-9e51-41dd-8eb4-bdc3d8a13a29",
+          "session-e4e20cae-a7cb-4c4a-8ed8-03b3e302cde5",
+          "session-7ed9b78a-9a9c-45e8-97f9-8e41ffdbf62b",
+          "session-5848d6e3-6141-444f-8c54-cd2a77a9b4ed",
+          "session-15c37167-4d67-4f82-b62f-8c0d1393c40b",
+          "session-7368a5f3-9bd5-4ab1-9b2a-6be131ece89d",
+          "session-f450d95d-36df-4b41-bef1-afd4f0d65722",
+          "session-782d9a9f-6121-444f-82e6-26f6eaf1a615",
+          "session-6aba3a90-ca9e-4812-8e94-792ef10bf8f9",
+          "session-0409ce4e-e8d5-4ed2-9ce0-76f2c94986bd",
+          "session-93038a1b-8dd9-4e69-a361-8dc6208237e5",
+          "session-5bf435f0-e2a5-4052-8704-75c4990523e7",
+          "session-2fc0314d-4ad0-470b-9ebc-e3cc3a65f458",
+          "session-84eed56d-e193-4cc9-a579-119941eaeb38",
+          "session-ca4e97df-41fb-4029-9326-0e84cce10809",
+          "session-69aec072-22bb-4778-826e-24341e9f3c63",
+          "session-edfefd68-c240-4cde-9b57-1f2aaa4c3f6b",
+          "session-b07075ca-007f-498d-b3db-4129e09fe4df",
+          "session-78f0cf7d-29e9-48f1-87fe-54e996455103",
+          "session-43cc60f6-4893-49c3-beda-d024ef2bfce8",
+          "session-a261fa0f-cfd4-4c5a-a9e2-b194de2980e1",
+          "session-5acc98af-71dc-4af9-938d-5307aa0f3f2c"
+        ],
+        "createdAt": "2026-10-13T09:08:40.043Z",
+        "updatedAt": "2026-12-18T06:08:01.167Z"
+      },
+      "b5e13179-9e74-4a9f-8e27-bdc2942a85df": {
+        "path": "/Users/ceither/Documents/Libre-TV",
+        "title": "Libre-TV",
+        "sessionIds": [
+          "session-03c9c291-855b-48ca-ac3c-bdef0a59ce25"
+        ],
+        "createdAt": "2026-10-15T02:38:22.831Z",
+        "updatedAt": "2026-10-15T02:38:22.900Z"
+      },
+      "f8680aed-4dbb-4020-bdd2-be5c56fc959a": {
+        "path": "/Users/ceither/Documents/电子错题本",
+        "title": "电子错题本",
+        "sessionIds": [
+          "session-6424bb0d-360b-4946-bea6-f2b86c934fe6"
+        ],
+        "createdAt": "2026-11-09T14:33:05.722Z",
+        "updatedAt": "2026-11-09T14:33:06.386Z"
+      },
+      "c5537533-3104-4388-8125-9fc4fa12e670": {
+        "path": "/Users/ceither/Documents/ServerTest",
+        "title": "ServerTest",
+        "sessionIds": [
+          "session-9d5e292d-c22c-4263-a8ac-a28818561deb",
+          "session-a71b6e52-0e36-42e1-82c7-fcd678b4249e",
+          "session-8187b3a0-aab0-490b-89f7-fc0eec2007e0",
+          "session-60bac20e-91c1-4847-a099-c2cfedf9b388",
+          "session-7ed7993f-c7c9-49ef-80ef-6d761706c6a0",
+          "session-ca239d3f-981a-457b-a1fd-defd8398ecbe",
+          "session-86a35680-50cd-442b-ba59-085df16caaf3",
+          "session-e278228a-5496-4de6-aadd-304a6a3976bd"
+        ],
+        "createdAt": "2026-11-17T01:54:04.220Z",
+        "updatedAt": "2026-12-04T07:04:13.618Z"
+      },
+      "0f71b671-5fd5-43c9-b0c7-b8e0330399a3": {
+        "path": "/Users/ceither/Documents/Dynamo",
+        "title": "Dynamo",
+        "sessionIds": [
+          "session-c519bfbf-7667-41c1-b950-88bc75753252",
+          "session-bbeb3b47-4472-4559-9eee-67fc2473efce"
+        ],
+        "createdAt": "2026-12-01T03:07:12.576Z",
+        "updatedAt": "2026-12-14T06:30:07.075Z"
+      },
+      "f3f3f712-0447-4435-9676-b2aa8906b3bb": {
+        "path": "/Users/ceither/Documents/FactoryEvolve/factory-evolve",
+        "title": "factory-evolve",
+        "sessionIds": [
+          "session-4c47406f-36c9-422f-b232-71f3bc2c9a80",
+          "session-79d78b6f-11aa-4169-977c-1596d9c21c7a"
+        ],
+        "createdAt": "2026-12-03T03:33:17.488Z",
+        "updatedAt": "2026-12-04T07:03:06.460Z"
+      },
+      "ae428f26-4883-40d5-832f-45b58b6f0446": {
+        "path": "/Users/ceither/Documents/MES",
+        "title": "MES",
+        "sessionIds": [
+          "session-7bca1eae-95a6-4ba2-9af7-426b82a39fed",
+          "session-40a39a59-d98f-407e-b7a9-81aff0a87a4f",
+          "session-d38f2c97-17cf-475c-a6f4-c57fb7c6f51c",
+          "session-137f24a3-191d-4565-811f-651fd7e47470",
+          "session-9238c650-6b45-4de8-a9f7-c064a16cd192",
+          "session-da043e2c-f7bb-40d6-ad8b-433eb16f950f",
+          "session-02d769e7-0b1c-45cf-a732-543537bddb5b",
+          "session-c8ed9b27-536f-4910-9cb6-16b687964943"
+        ],
+        "createdAt": "2026-12-14T07:16:13.739Z",
+        "updatedAt": "2026-12-17T08:22:17.281Z"
+      },
+      "fcb23945-4db6-450c-a1fa-ad163ff9ffc2": {
+        "path": "/Users/ceither/Documents/平台鉴权",
+        "title": "平台鉴权",
+        "sessionIds": [
+          "session-3ab1e795-f40b-449b-a1f1-d49b4e8ea26b"
+        ],
+        "createdAt": "2026-12-17T05:46:52.602Z",
+        "updatedAt": "2026-12-17T05:46:52.900Z"
+      },
+      "4fc48c8e-b6a0-4828-ba85-9b9e92cf3e90": {
+        "path": "/Users/ceither/Documents/dsh历史同步",
+        "title": "dsh历史同步",
+        "sessionIds": [
+          "session-95abe8a4-13ae-4fc4-9e94-63d55f1ab1b5"
+        ],
+        "createdAt": "2026-12-17T06:23:49.499Z",
+        "updatedAt": "2026-12-17T06:23:49.742Z"
+      }
+    }
+  }
+}

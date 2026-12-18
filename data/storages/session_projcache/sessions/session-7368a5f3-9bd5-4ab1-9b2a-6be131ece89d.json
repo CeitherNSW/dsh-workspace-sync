@@ -1,0 +1,317 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1795146181465,
+      "cwd": "/Users/ceither/Documents/FactoryEvolve",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 4282,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 4275,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 4281
+          },
+          "lastTurn": 1
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 4282,
+        "val": "workspace-write"
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 4282,
+        "val": {
+          "policy": "ask",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 4282,
+        "val": {
+          "headerSeq": 24,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 24,
+            "assistantTokens": 38,
+            "usage": {
+              "inputTokens": 438,
+              "outputTokens": 37,
+              "totalTokens": 405979,
+              "cacheReadTokens": 405504
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 4282,
+        "val": null
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 4282,
+        "val": {
+          "turns": 1,
+          "steps": 631,
+          "llmMs": 8441058,
+          "toolMs": 779375,
+          "ttftMs": 8210937,
+          "ttftSteps": 631,
+          "decodeMs": 230121,
+          "decodeTokens": 117715,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 4282,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "/会议 目录下有 方舱方案推进情况汇报.pptx 把这个ppt中的内容，按照模板的样式填入，并另存…",
+              "response": "所有页面均已通过 lint 校验。现在对所有页面进行截图以便进行视觉检查："
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 4282,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 4282,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 1152936,
+            "outputTokens": 117715,
+            "cacheReadTokens": 153289728,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 631,
+            "buckets": {
+              "uncachedInputTokens": 438,
+              "outputTokens": 37,
+              "cacheReadTokens": 405504,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 4282,
+        "val": {
+          "surfaceTokens": 294074,
+          "contextWindow": 1000000,
+          "pressureTokens": 405942,
+          "sampledSurfaceTokens": 294022
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 4282,
+        "val": "会quare方舱汇报PPT按模板填入并另存"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 4282,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 4282,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 4282,
+        "val": "standard"
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 4282,
+        "val": {
+          "lastUsed": {
+            "provider": "smartwin-test",
+            "model": "glm53-flash-nvfp4"
+          },
+          "pending": null
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 4282,
+        "val": "/Users/ceither/Documents/FactoryEvolve"
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 4282,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 1542
+            }
+          ],
+          "surfaceTokens": 294074,
+          "breakdown": {
+            "systemTokens": 1542,
+            "toolsTokens": 11234,
+            "messageTokens": 292532
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 4282,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "/会议 目录下有 方舱方案推进情况汇报.pptx 把这个ppt中的内容，按照模板的样式填入，并另存为11.20汇报.pptx"
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 4282,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 4282,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": false
+        }
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 4282,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 4282,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 4282,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 4282,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "session-7368a5f3-9bd5-4ab1-9b2a-6be131ece89d",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "timeContext": {
+        "ver": 3,
+        "seq": 4282,
+        "val": {
+          "lastMessageTime": 1795155481615,
+          "lastInjectionTime": 1795155242873,
+          "lastTurnInjectionTime": null,
+          "browserTurn": 1,
+          "browserTimeZones": [
+            "Asia/Shanghai"
+          ]
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 4282,
+        "val": null
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 4282,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 4282,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "conversationContinuation": {
+        "ver": 4,
+        "seq": 4282,
+        "val": {
+          "admitted": false,
+          "failedAttempt": false,
+          "ending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 4282,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1795146249904
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 4282,
+        "val": null
+      }
+    }
+  }
+}

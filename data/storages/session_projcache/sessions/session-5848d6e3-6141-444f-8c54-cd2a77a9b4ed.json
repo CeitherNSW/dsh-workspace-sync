@@ -1,0 +1,338 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1795480878925,
+      "cwd": "/Users/ceither/Documents/FactoryEvolve",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 304,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 301,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 303
+          },
+          "lastTurn": 1
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 304,
+        "val": "workspace-write"
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 304,
+        "val": {
+          "policy": "ask",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 304,
+        "val": {
+          "headerSeq": 22,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 22,
+            "assistantTokens": 236,
+            "usage": {
+              "inputTokens": 2263,
+              "outputTokens": 576,
+              "totalTokens": 99607,
+              "cacheReadTokens": 96768
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 304,
+        "val": null
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 304,
+        "val": {
+          "turns": 1,
+          "steps": 44,
+          "llmMs": 1670521,
+          "toolMs": 52207,
+          "ttftMs": 252009,
+          "ttftSteps": 44,
+          "decodeMs": 1418512,
+          "decodeTokens": 127464,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 304,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "结合 /会议/11.20例会.pptx 中的测试计划部分，补全 FactoryAI甘特图.xlsx…",
+              "response": "已完成。依据 `会议/11.20例会.pptx` 第 17–19 页「测试计划」，就地更新了 `FactoryAI甘特图.xlsx`（备份为 `FactoryAI甘特图.bak-20261124.xlsx`）： **里程碑甘特图**（新增…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 304,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 304,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 147895,
+            "outputTokens": 127464,
+            "cacheReadTokens": 2541312,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 44,
+            "buckets": {
+              "uncachedInputTokens": 2263,
+              "outputTokens": 576,
+              "cacheReadTokens": 96768,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 304,
+        "val": {
+          "surfaceTokens": 127115,
+          "contextWindow": 1000000,
+          "pressureTokens": 99031,
+          "sampledSurfaceTokens": 126879
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 304,
+        "val": "# 会话标题"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 304,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 304,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 304,
+        "val": "standard"
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 304,
+        "val": {
+          "lastUsed": {
+            "provider": "smartwin-test",
+            "model": "glm53-flash-nvfp4"
+          },
+          "pending": null
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 304,
+        "val": "/Users/ceither/Documents/FactoryEvolve"
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 304,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 1542
+            }
+          ],
+          "surfaceTokens": 127115,
+          "breakdown": {
+            "systemTokens": 1542,
+            "toolsTokens": 8352,
+            "messageTokens": 125573
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 304,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "结合 /会议/11.20例会.pptx 中的测试计划部分，补全 FactoryAI甘特图.xlsx 中的甘特图以及变更履历"
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 304,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 304,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": false
+        }
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 304,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 304,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 304,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 304,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "session-5848d6e3-6141-444f-8c54-cd2a77a9b4ed",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "timeContext": {
+        "ver": 3,
+        "seq": 304,
+        "val": {
+          "lastMessageTime": 1795482705050,
+          "lastInjectionTime": 1795482631458,
+          "lastTurnInjectionTime": null,
+          "browserTurn": 1,
+          "browserTimeZones": [
+            "Asia/Shanghai"
+          ]
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 304,
+        "val": [
+          {
+            "content": "备份 FactoryAI甘特图.xlsx（.bak-20261124）",
+            "status": "completed"
+          },
+          {
+            "content": "里程碑甘特图新增「测试计划」章节（5 阶段行 + 样式 + 条件格式 + 网格扩展）",
+            "status": "completed"
+          },
+          {
+            "content": "变更履历追加第二批变更（24~29 条）并整体下移附 1",
+            "status": "completed"
+          },
+          {
+            "content": "重算公式并校验结构/数值",
+            "status": "completed"
+          },
+          {
+            "content": "渲染视觉检查并交付",
+            "status": "completed"
+          }
+        ]
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 304,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 304,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "conversationContinuation": {
+        "ver": 4,
+        "seq": 304,
+        "val": {
+          "admitted": false,
+          "failedAttempt": false,
+          "ending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 304,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1795480980976
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 304,
+        "val": null
+      }
+    }
+  }
+}

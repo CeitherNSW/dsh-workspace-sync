@@ -1,0 +1,334 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1794880444298,
+      "cwd": "/Users/ceither/Documents/ServerTest",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 1040,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 1035,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 1038
+          },
+          "lastTurn": 3
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 1040,
+        "val": "workspace-write"
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 1040,
+        "val": {
+          "policy": "ask",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 1040,
+        "val": {
+          "headerSeq": 42,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 42,
+            "assistantTokens": 403,
+            "usage": {
+              "inputTokens": 204,
+              "outputTokens": 793,
+              "cacheReadTokens": 181888,
+              "cacheWriteTokens": 0,
+              "totalTokens": 182885
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 1040,
+        "val": null
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 1040,
+        "val": {
+          "turns": 3,
+          "steps": 124,
+          "llmMs": 618770,
+          "toolMs": 2339450,
+          "ttftMs": 203400,
+          "ttftSteps": 123,
+          "decodeMs": 415370,
+          "decodeTokens": 84371,
+          "lastTurn": 3,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 1040,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "在此工作区中探索当前模型的能力边界，包括接口并发数量，每秒token数量等",
+              "response": ""
+            },
+            {
+              "turn": 2,
+              "seq": 36,
+              "prompt": "刚才是用另一个供应商的模型但是失败了，先帮我调查失败原因",
+              "response": "## 结论：失败是**证书问题**，不是模型问题 ### 两个独立故障点 **① 自签名证书 + 证书没有 SAN，而 baseURL 用的是 IP（直接原因）** ``` curl https://121.12.80.69:31947/…"
+            },
+            {
+              "turn": 3,
+              "seq": 698,
+              "prompt": "帮我把模型改到能在dsh中使用，并编辑一份操作手册",
+              "response": "## 已接通：GLM 现在走「本地 TLS 终结代理」 上游证书是自签名且无 SAN，DSH 的 provider 又没有跳过校验的开关；所以没有用「关校验」这种脏办法，而是在本机加了一层代理，证书校验**钉死**在代理里： ``` DS…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 1040,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 1040,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 111477,
+            "outputTokens": 84371,
+            "cacheReadTokens": 14030592,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 3,
+            "step": 42,
+            "buckets": {
+              "uncachedInputTokens": 204,
+              "outputTokens": 793,
+              "cacheReadTokens": 181888,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 1040,
+        "val": {
+          "surfaceTokens": 129816,
+          "contextWindow": 1048576,
+          "pressureTokens": 182092,
+          "sampledSurfaceTokens": 129413
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 1040,
+        "val": "在此工作区中探索当前模型的"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 1040,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 1040,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 1040,
+        "val": "standard"
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 1040,
+        "val": {
+          "lastUsed": {
+            "provider": "deepseek-account",
+            "model": "deepseek-flash"
+          },
+          "pending": null
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 1040,
+        "val": "/Users/ceither/Documents/ServerTest"
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 1040,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 1541
+            },
+            {
+              "seq": 39,
+              "tokens": 1541
+            }
+          ],
+          "surfaceTokens": 129816,
+          "breakdown": {
+            "systemTokens": 1541,
+            "toolsTokens": 7898,
+            "messageTokens": 128275
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 1040,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "在此工作区中探索当前模型的能力边界，包括接口并发数量，每秒token数量等"
+          },
+          "count": 3,
+          "lastSeq": 701
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 1040,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 1040,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": false
+        }
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 1040,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 1040,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 1040,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 1040,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "session-e278228a-5496-4de6-aadd-304a6a3976bd",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "timeContext": {
+        "ver": 3,
+        "seq": 1040,
+        "val": {
+          "lastMessageTime": 1794883803895,
+          "lastInjectionTime": 1794883632789,
+          "lastTurnInjectionTime": null,
+          "browserTurn": 3,
+          "browserTimeZones": [
+            "Asia/Shanghai"
+          ]
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 1040,
+        "val": null
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 1040,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 1040,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "conversationContinuation": {
+        "ver": 4,
+        "seq": 1040,
+        "val": {
+          "admitted": false,
+          "failedAttempt": false,
+          "ending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 1040,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1794882898058
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 1040,
+        "val": null
+      }
+    }
+  }
+}

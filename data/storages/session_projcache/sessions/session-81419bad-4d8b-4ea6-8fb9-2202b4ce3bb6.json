@@ -1,0 +1,317 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1795593263839,
+      "cwd": "/Users/ceither/Documents/deepseek-harness/default-workspace",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 103,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 99,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 101
+          },
+          "lastTurn": 1
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 103,
+        "val": "workspace-write"
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 103,
+        "val": {
+          "policy": "ask",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 103,
+        "val": {
+          "headerSeq": 12,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 12,
+            "assistantTokens": 252,
+            "usage": {
+              "inputTokens": 1794,
+              "outputTokens": 495,
+              "totalTokens": 16113,
+              "cacheReadTokens": 13824
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 103,
+        "val": null
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 103,
+        "val": {
+          "turns": 1,
+          "steps": 13,
+          "llmMs": 331323,
+          "toolMs": 7601,
+          "ttftMs": 24641,
+          "ttftSteps": 13,
+          "decodeMs": 306682,
+          "decodeTokens": 26815,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 103,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "做一个建议的HEIC照片转jpeg脚本，不进行任何压缩保留所有细节",
+              "response": "脚本已完成并实测通过：`heic2jpeg/heic2jpeg.sh` ## 用法 ```bash chmod +x heic2jpeg.sh # 单个文件（jpg 输出到原图旁边） ./heic2jpeg.sh ~/Pictures/I…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 103,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 103,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 22039,
+            "outputTokens": 26815,
+            "cacheReadTokens": 142848,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 13,
+            "buckets": {
+              "uncachedInputTokens": 1794,
+              "outputTokens": 495,
+              "cacheReadTokens": 13824,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 103,
+        "val": {
+          "surfaceTokens": 26627,
+          "contextWindow": 1000000,
+          "pressureTokens": 15618,
+          "sampledSurfaceTokens": 26375
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 103,
+        "val": "HEIC照片无损转JPEG脚本"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 103,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 103,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 103,
+        "val": "standard"
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 103,
+        "val": {
+          "lastUsed": {
+            "provider": "smartwin-test",
+            "model": "glm53-flash-nvfp4"
+          },
+          "pending": null
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 103,
+        "val": "/Users/ceither/Documents/deepseek-harness/default-workspace"
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 103,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 1542
+            }
+          ],
+          "surfaceTokens": 26627,
+          "breakdown": {
+            "systemTokens": 1542,
+            "toolsTokens": 7898,
+            "messageTokens": 25085
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 103,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "做一个建议的HEIC照片转jpeg脚本，不进行任何压缩保留所有细节"
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 103,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 103,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": false
+        }
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 103,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 103,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 103,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 103,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "session-81419bad-4d8b-4ea6-8fb9-2202b4ce3bb6",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "timeContext": {
+        "ver": 3,
+        "seq": 103,
+        "val": {
+          "lastMessageTime": 1795593640168,
+          "lastInjectionTime": 1795593301127,
+          "lastTurnInjectionTime": null,
+          "browserTurn": 1,
+          "browserTimeZones": [
+            "Asia/Shanghai"
+          ]
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 103,
+        "val": null
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 103,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 103,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "conversationContinuation": {
+        "ver": 4,
+        "seq": 103,
+        "val": {
+          "admitted": false,
+          "failedAttempt": false,
+          "ending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 103,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1795593301058
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 103,
+        "val": null
+      }
+    }
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1791881174977,
+      "cwd": "/Users/ceither/Documents/deepseek-harness/default-workspace",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "title": {
+        "ver": 1,
+        "seq": 170,
+        "val": "骏成人工智能项目组织架构图"
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 170,
+        "val": {
+          "first": {
+            "seq": 10,
+            "text": "用mermaid写一个“骏成人工智能项目组织架构”，总负责人：李孝哲，下划四个模块工厂，Agent，算力，应用；工厂模块下设人员名单：杨晨，程梓轩，李晋，周爽，李瑞珂，马林；Agent模块下设人员名单：谭河益，杨晨，程梓轩，周爽；算力模块下设人员名单：谭炜，曹佐良；应用部分下设人员名单：程志强"
+          },
+          "count": 1,
+          "lastSeq": 10
+        }
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 170,
+        "val": {}
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 170,
+        "val": "workspace-write"
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 170,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 170,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 20495,
+            "outputTokens": 12824,
+            "cacheReadTokens": 455552,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 24,
+            "buckets": {
+              "uncachedInputTokens": 685,
+              "outputTokens": 878,
+              "cacheReadTokens": 29824,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 170,
+        "val": {
+          "surfaceTokens": 19557,
+          "contextWindow": 1000000,
+          "pressureTokens": 30509,
+          "sampledSurfaceTokens": 19063
+        }
+      },
+      "contextBreakdown": {
+        "ver": 5,
+        "seq": 170,
+        "val": {
+          "nodes": [
+            {
+              "seq": 9,
+              "heuristicTokens": 1959,
+              "system": true
+            },
+            {
+              "seq": 10,
+              "heuristicTokens": 45,
+              "system": false
+            },
+            {
+              "seq": 11,
+              "heuristicTokens": 133,
+              "system": false
+            },
+            {
+              "seq": 12,
+              "heuristicTokens": 472,
+              "system": false
+            },
+            {
+              "seq": 20,
+              "heuristicTokens": 946,
+              "system": false
+            },
+            {
+              "seq": 22,
+              "heuristicTokens": 33,
+              "system": false
+            },
+            {
+              "seq": 24,
+              "heuristicTokens": 11,
+              "system": false
+            },
+            {
+              "seq": 28,
+              "heuristicTokens": 157,
+              "system": false
+            },
+            {
+              "seq": 30,
+              "heuristicTokens": 14,
+              "system": false
+            },
+            {
+              "seq": 34,
+              "heuristicTokens": 1659,
+              "system": false
+            },
+            {
+              "seq": 36,
+              "heuristicTokens": 20,
+              "system": false
+            },
+            {
+              "seq": 38,
+              "heuristicTokens": 44,
+              "system": false
+            },
+            {
+              "seq": 42,
+              "heuristicTokens": 875,
+              "system": false
+            },
+            {
+              "seq": 44,
+              "heuristicTokens": 16,
+              "system": false
+            },
+            {
+              "seq": 46,
+              "heuristicTokens": 44,
+              "system": false
+            },
+            {
+              "seq": 51,
+              "heuristicTokens": 476,
+              "system": false
+            },
+            {
+              "seq": 53,
+              "heuristicTokens": 43,
+              "system": false
+            },
+            {
+              "seq": 57,
+              "heuristicTokens": 115,
+              "system": false
+            },
+            {
+              "seq": 59,
+              "heuristicTokens": 36,
+              "system": false
+            },
+            {
+              "seq": 61,
+              "heuristicTokens": 21,
+              "system": false
+            },
+            {
+              "seq": 65,
+              "heuristicTokens": 118,
+              "system": false
+            },
+            {
+              "seq": 67,
+              "heuristicTokens": 157,
+              "system": false
+            },
+            {
+              "seq": 71,
+              "heuristicTokens": 287,
+              "system": false
+            },
+            {
+              "seq": 73,
+              "heuristicTokens": 86,
+              "system": false
+            },
+            {
+              "seq": 77,
+              "heuristicTokens": 344,
+              "system": false
+            },
+            {
+              "seq": 79,
+              "heuristicTokens": 67,
+              "system": false
+            },
+            {
+              "seq": 83,
+              "heuristicTokens": 140,
+              "system": false
+            },
+            {
+              "seq": 85,
+              "heuristicTokens": 35,
+              "system": false
+            },
+            {
+              "seq": 89,
+              "heuristicTokens": 39,
+              "system": false
+            },
+            {
+              "seq": 91,
+              "heuristicTokens": 108,
+              "system": false
+            },
+            {
+              "seq": 95,
+              "heuristicTokens": 1626,
+              "system": false
+            },
+            {
+              "seq": 97,
+              "heuristicTokens": 99,
+              "system": false
+            },
+            {
+              "seq": 101,
+              "heuristicTokens": 40,
+              "system": false
+            },
+            {
+              "seq": 103,
+              "heuristicTokens": 108,
+              "system": false
+            },
+            {
+              "seq": 107,
+              "heuristicTokens": 358,
+              "system": false
+            },
+            {
+              "seq": 109,
+              "heuristicTokens": 4380,
+              "system": false
+            },
+            {
+              "seq": 113,
+              "heuristicTokens": 1303,
+              "system": false
+            },
+            {
+              "seq": 115,
+              "heuristicTokens": 35,
+              "system": false
+            },
+            {
+              "seq": 119,
+              "heuristicTokens": 41,
+              "system": false
+            },
+            {
+              "seq": 121,
+              "heuristicTokens": 108,
+              "system": false
+            },
+            {
+              "seq": 125,
+              "heuristicTokens": 602,
+              "system": false
+            },
+            {
+              "seq": 127,
+              "heuristicTokens": 37,
+              "system": false
+            },
+            {
+              "seq": 131,
+              "heuristicTokens": 128,
+              "system": false
+            },
+            {
+              "seq": 133,
+              "heuristicTokens": 91,
+              "system": false
+            },
+            {
+              "seq": 137,
+              "heuristicTokens": 39,
+              "system": false
+            },
+            {
+              "seq": 139,
+              "heuristicTokens": 108,
+              "system": false
+            },
+            {
+              "seq": 143,
+              "heuristicTokens": 320,
+              "system": false
+            },
+            {
+              "seq": 145,
+              "heuristicTokens": 37,
+              "system": false
+            },
+            {
+              "seq": 149,
+              "heuristicTokens": 358,
+              "system": false
+            },
+            {
+              "seq": 151,
+              "heuristicTokens": 54,
+              "system": false
+            },
+            {
+              "seq": 155,
+              "heuristicTokens": 90,
+              "system": false
+            },
+            {
+              "seq": 157,
+              "heuristicTokens": 102,
+              "system": false
+            },
+            {
+              "seq": 161,
+              "heuristicTokens": 105,
+              "system": false
+            },
+            {
+              "seq": 163,
+              "heuristicTokens": 394,
+              "system": false
+            },
+            {
+              "seq": 167,
+              "heuristicTokens": 494,
+              "system": false
+            }
+          ],
+          "breakdown": {
+            "systemTokens": 1959,
+            "toolsTokens": 6112,
+            "messageTokens": 17598
+          }
+        }
+      },
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 170,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 165,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 168
+          },
+          "lastTurn": 1
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 170,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 170,
+        "val": {
+          "turns": 1,
+          "steps": 24,
+          "llmMs": 78975,
+          "toolMs": 101143,
+          "ttftMs": 17025,
+          "ttftSteps": 24,
+          "decodeMs": 61950,
+          "decodeTokens": 12824,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 170,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 6,
+              "prompt": "用mermaid写一个“骏成人工智能项目组织架构”，总负责人：李孝哲，下划四个模块工厂，Agent…",
+              "response": "已完成，并用真实 mermaid-cli 渲染验证过语法（渲染成功，无报错）。 ## Mermaid 代码 ```mermaid %% 骏成人工智能项目组织架构 %% 总负责人：李孝哲 %% 四大模块：工厂 / Agent / 算力 /…"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 170,
+        "val": "standard"
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 170,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "subagentCatalog": {
+        "ver": 3,
+        "seq": 170,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 170,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 170,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 4,
+        "seq": 170,
+        "val": {
+          "id": "session-9347058c-3bf9-41a7-92c4-cea9eaa41f64",
+          "members": [],
+          "tasks": [],
+          "messages": [],
+          "delivered": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 170,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "ask",
+          "seeded": true
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 170,
+        "val": null
+      },
+      "plan": {
+        "ver": 3,
+        "seq": 170,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 170,
+        "val": null
+      },
+      "modelSelection": {
+        "ver": 2,
+        "seq": 170,
+        "val": {
+          "lastUsed": {
+            "provider": "deepseek-official",
+            "model": "deepseek-flash",
+            "reasoningEffort": "max"
+          },
+          "pending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 170,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1792058890260
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 170,
+        "val": null
+      }
+    }
+  }
+}

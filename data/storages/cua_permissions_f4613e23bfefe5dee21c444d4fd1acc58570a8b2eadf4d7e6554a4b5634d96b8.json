@@ -1,0 +1,11 @@
+{
+  "unit": {
+    "name": "cua_permissions_f4613e23bfefe5dee21c444d4fd1acc58570a8b2eadf4d7e6554a4b5634d96b8",
+    "version": 1
+  },
+  "global": {
+    "migrated": true,
+    "applications": {}
+  },
+  "tables": {}
+}
