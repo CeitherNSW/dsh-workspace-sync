@@ -96,14 +96,6 @@ export function apply(ctx, config = {}) {
     return () => dispose()
   }, 'workspace-sync.tool')
 
-  const webServer = (() => {
-    try {
-      return ctx.get('webServer')
-    } catch {
-      return undefined
-    }
-  })()
-
   // The config editor persists ordinary fields; the credential service stores
   // secrets. Both are optional, so a profile without them still loads and the
   // Settings form reports the rejection instead of silently dropping a value.
@@ -128,21 +120,34 @@ export function apply(ctx, config = {}) {
     configurable: true,
   })
 
-  if (config.httpRoute !== false && webServer?.register) {
-    ctx.effect(() => {
-      const disposers = createRoutes(service, log).map((route) => webServer.register(route))
-      return () => {
-        for (const dispose of disposers) {
-          try {
-            dispose()
-          } catch (error) {
-            log(`route cleanup failed: ${error?.message ?? error}`, 'warn')
+  // `webServer` is an optional service that may not be active yet when this
+  // plugin loads (the load order is not fixed). Reading it once at apply time
+  // would then never register the routes. `ctx.inject` runs the callback when
+  // the service becomes available, and tears it down and re-runs if it changes.
+  if (config.httpRoute !== false) {
+    ctx.inject(['webServer'], (subCtx) => {
+      try {
+        const webServer = subCtx.webServer ?? subCtx.get('webServer')
+        if (!webServer?.register) return
+        subCtx.effect(() => {
+          const disposers = createRoutes(service, log).map((route) => webServer.register(route))
+          return () => {
+            for (const dispose of disposers) {
+              try {
+                dispose()
+              } catch (error) {
+                log(`route cleanup failed: ${error?.message ?? error}`, 'warn')
+              }
+            }
           }
-        }
+        }, 'workspace-sync.http')
+        log('registered the status, sync and config routes')
+      } catch (error) {
+        log(`could not register the status routes: ${error?.message ?? error}`, 'warn')
       }
-    }, 'workspace-sync.http')
+    })
   } else {
-    log('the web server is unavailable; the settings panel will rely on the agent tool', 'warn')
+    log('httpRoute is false; the agent tool and auto-sync still work')
   }
 
   const debounceMs = Math.max(5000, Number(config.debounceMs) || 45000)

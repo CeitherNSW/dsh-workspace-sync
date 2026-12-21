@@ -77,8 +77,30 @@ function createStubContext() {
     webServer: {
       register(route) {
         record.routes.push(route)
-        return () => {}
+        return () => {
+          const at = record.routes.indexOf(route)
+          if (at >= 0) record.routes.splice(at, 1)
+        }
       },
+    },
+    /**
+     * Cordis' deferred dependency: run the callback now if the named services
+     * are already available, and again whenever they change. The stub runs it
+     * only when every requested service exists — enough to model a webServer
+     * that is (or is not yet) present at apply time.
+     */
+    inject(deps, callback) {
+      const names = Array.isArray(deps) ? deps : Object.keys(deps)
+      const ready = names.every((name) => ctx[name] !== undefined)
+      if (ready) {
+        record.injected = record.injected ?? []
+        record.injected.push(names)
+        callback(ctx)
+      } else {
+        record.deferred = record.deferred ?? []
+        record.deferred.push({ names, callback })
+      }
+      return () => {}
     },
   }
   return { ctx, record }
@@ -164,12 +186,6 @@ test('apply() provides the service, the tool, and the two routes', async () => {
     )
     for (const route of record.routes) assert.equal(route.auth, 'required')
 
-    // Every effect body ran and returned a disposer, so unload is clean.
-    assert.ok(record.effects.length > 0, 'registered effects')
-    for (const effect of record.effects) {
-      assert.doesNotThrow(() => effect.dispose())
-    }
-
     const statusRoute = record.routes.find((route) => route.path.endsWith('/status'))
     const syncRoute = record.routes.find((route) => route.path.endsWith('/sync'))
 
@@ -204,6 +220,43 @@ test('apply() provides the service, the tool, and the two routes', async () => {
     const wrongMethod = createResponse()
     await syncRoute.handler({ method: 'GET', headers: {} }, wrongMethod)
     assert.equal(wrongMethod.status, 405)
+
+    // Every effect body ran and returned a disposer, so unload is clean and the
+    // routes are withdrawn from the web server.
+    assert.ok(record.effects.length > 0, 'registered effects')
+    for (const effect of record.effects) {
+      assert.doesNotThrow(() => effect.dispose())
+    }
+    assert.equal(record.routes.length, 0, 'unloading withdraws the routes')
+  })
+})
+
+test('routes are registered when webServer becomes available after apply', async () => {
+  await withFixture(async ({ dshHome, worktreeDir }) => {
+    const { apply } = await import(path.join(packageDir, 'index.js'))
+    const { ctx, record } = createStubContext()
+
+    // webServer is absent at apply time — the load order that previously left
+    // the routes unregistered forever (the Client half then saw 404).
+    delete ctx.webServer
+
+    apply(ctx, { dshHome, worktreeDir, transport: 'git', remote: '', branch: 'main', enabled: true })
+
+    assert.equal(record.routes.length, 0, 'no routes yet: the service is not active')
+    assert.ok(record.deferred?.length > 0, 'the plugin waits for webServer instead of giving up')
+
+    // The web server comes up later: the deferred callback registers the routes.
+    ctx.webServer = {
+      register(route) {
+        record.routes.push(route)
+        return () => {
+          const at = record.routes.indexOf(route)
+          if (at >= 0) record.routes.splice(at, 1)
+        }
+      },
+    }
+    for (const deferred of record.deferred) deferred.callback(ctx)
+    assert.equal(record.routes.length, 3, 'routes registered once the service appears')
   })
 })
 
