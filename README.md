@@ -11,6 +11,30 @@ repository can modify a local harness home.
 
 ---
 
+## 中文快速上手
+
+插件把本机 `~/.dsh`（会话、设置、已装插件）镜像到一个 git 工作区并推到远端仓库。
+**不需要服务器**——一个私有 git 仓库即可；只有机器无法访问 git 远端时，才用内置的
+自托管 hub（`server/hub.mjs`）。
+
+1. **建仓库**：在 GitHub 建一个**私有**空仓库（如 `dsh-workspace-sync`）。
+2. **装插件**：**Plugins → Add plugin** 选 `packages/` 目录；或执行
+   `plugin_manager install_bundle <绝对路径>/packages`。
+3. **填配置**：**设置 → 工作区同步**，填写
+   - Git 远端：`git@github.com:<你>/dsh-workspace-sync.git`（或 HTTPS 地址）
+   - 分支：`sync`（建议把镜像放独立分支，`main` 留给源码）
+   - 访问令牌：HTTPS 远端时填（写入 harness 凭据库，不落盘）；SSH 远端留空
+4. **点「立即同步」**；或打开「自动同步」，每轮对话结束及按固定间隔推送。
+
+**换机器恢复**：本插件只推不拉。在新机器 `git clone --branch sync <仓库>`，把
+`data/` 拷贝进 `~/.dsh` 即可（详见 [Restoring on a new machine](#7-restoring-on-a-new-machine)）。
+`.credentials.yaml` 默认不同步，需要在新机器重新填令牌。
+
+常见问题见下方 [Troubleshooting](#8-troubleshooting)（中文要点：多数失败会直接显示在
+面板的红色错误区，按其提示处理后点「立即同步」重试即可）。
+
+---
+
 ## 1. What server you need
 
 There are three options. **You only need the first one if that is possible for
@@ -227,6 +251,19 @@ the harness re-downloads toolchains, and you reinstall plugins — the profile's
 One caveat: the restored profile lists `dsh-workspace-sync` as a `link:` to the
 old machine's path. Install the bundle again from its current location so the
 plugin manager rewrites that link.
+
+## 8. Troubleshooting
+
+| Symptom | Likely cause and fix |
+|---|---|
+| Settings page shows "The Host half is not reachable from this page" | The three HTTP routes are not registered. Reload the plugin (`plugin_manager set_plugin include:workspace-sync enabled:true`); the plugin waits for `webServer` via `ctx.inject`, so a late service now recovers. If `httpRoute` is false, enable it. |
+| Status pill / section says "Not configured" | No `remote` is set. Fill in Settings → Workspace sync. |
+| Sync fails with an auth / 401 / permission message | The token needs `Contents: read` and `write`. Re-enter it; the previous value is never shown back. |
+| Sync fails with `not found` / `could not resolve` / `does not appear to be a git repository` | The remote URL or branch is wrong, or the repository does not exist yet. Create the empty repo and retry. |
+| Push rejected / non-fast-forward | Another machine pushed first. Run Sync now again: the plugin rebases and retries once. A content conflict resets to the remote, rebuilds from this machine's home, and recommits. |
+| Sync reports success but the remote has no `data/` | Confirm you are looking at the `sync` branch, not `main`. The plugin force-stages `data/` so a repository-level ignore rule cannot block it. |
+| The Settings UI is in English despite a Chinese harness | The Client half reads the live locale (`LocaleSnapshot.active`); switch the harness language and reopen the panel. |
+| Restored machine fails to load the plugin | The restored profile links the bundle to the old machine's path. Reinstall the bundle from its current directory. |
 
 ## License
 
