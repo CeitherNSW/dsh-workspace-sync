@@ -520,6 +520,16 @@ only the public fields, and `manifest?since=` replays them.
 
 ## 8. How the DSH plugin uses it
 
+> **Scope note.** The bundled `dsh-workspace-sync` plugin implements the
+> **publishing** half of this protocol: `plan` → upload missing blobs →
+> `commit`, remembering the returned `revision` in its worktree's
+> `.dsh-sync/hub-state.json` and retrying a `409` against the fresh manifest.
+> The **fetch/download** half (steps 5–7 below) is part of the wire contract and
+> the reference server implements it, but the plugin does not yet consume it —
+> restoring a new machine is a manual `git`/copy step today. The diagram
+> includes it so a future pull implementation, or any other client, has the
+> complete picture.
+
 ```
 device A (publishing)                            hub                    device B (fetching)
 ──────────────────────                          ─────                   ─────────────────────

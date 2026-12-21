@@ -15,7 +15,7 @@ import path from 'node:path'
 import { buildState, applyToWorktree, readManifest, planSync, DEFAULT_IGNORE_PATTERNS } from './sync-core.mjs'
 import { ensureRepo, syncRepo, remoteHead } from './git-sync.mjs'
 import { HubClient, hubPush } from './hub-client.mjs'
-import { readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 
 const HISTORY_LIMIT = 20
 const DEFAULT_MAX_FILE_BYTES = 8 * 1024 * 1024
@@ -264,9 +264,11 @@ export class SyncService {
 
         this.state = 'syncing'
         if (this.transport === 'hub') {
-          result.detail = await this.pushHub(state, reason)
+          result.detail = await this.pushHub(state, reason, plan.removed)
           result.pushed = result.detail.pushed ?? false
           result.uploaded = result.detail.uploaded ?? 0
+          result.committed = result.pushed
+          result.conflict = result.detail.conflict === true
         } else {
           const token = await this.resolveToken()
           const prepared = await ensureRepo({
@@ -327,22 +329,70 @@ export class SyncService {
     }
   }
 
-  async pushHub(state, reason) {
+  /**
+   * Read this device's remembered hub revision, if any. The hub uses it as the
+   * optimistic-concurrency token (`baseRevision`); without persisting it every
+   * push after the first would be refused with 409 stale-revision.
+   */
+  async readHubState() {
+    try {
+      const raw = await readFile(path.join(this.worktreeDir, '.dsh-sync', 'hub-state.json'), 'utf8')
+      const parsed = JSON.parse(raw)
+      if (parsed && typeof parsed === 'object' && Number.isInteger(parsed.revision)) return parsed
+    } catch {
+      /* no state yet */
+    }
+    return undefined
+  }
+
+  async writeHubState(next) {
+    const file = path.join(this.worktreeDir, '.dsh-sync', 'hub-state.json')
+    await mkdir(path.dirname(file), { recursive: true })
+    await writeFile(file, JSON.stringify(next, null, 2) + '\n')
+  }
+
+  async pushHub(state, reason, removed = []) {
     const token = await this.resolveToken()
-    const client = new HubClient({
+    const hub = {
       baseUrl: this.config.hub?.baseUrl,
       repo: this.config.hub?.repo ?? 'default',
-      token: token?.value,
-    })
-    const result = await hubPush({
-      client,
-      state,
-      deviceId: this.deviceId,
-      baseRevision: this.config.hub?.revision ?? 0,
-      message: `sync ${this.deviceId} (${reason})`,
-      readBlob: async (relPath) => await readFile(path.join(this.dshHome, relPath)),
-    })
-    return { ...result, tokenSource: token?.source ?? null }
+    }
+    const client = new HubClient({ ...hub, token: token?.value })
+    const remembered = await this.readHubState()
+    // A state file for a different hub/repo must not leak its revision here.
+    const usable = remembered && remembered.repo === hub.repo && remembered.baseUrl === hub.baseUrl
+    let baseRevision = usable ? remembered.revision : (this.config.hub?.revision ?? 0)
+
+    const attempt = async (basis) => {
+      const result = await hubPush({
+        client,
+        state,
+        deviceId: this.deviceId,
+        baseRevision: basis,
+        message: `sync ${this.deviceId} (${reason})`,
+        deleted: removed,
+        readBlob: async (relPath) => await readFile(path.join(this.dshHome, relPath)),
+      })
+      if (Number.isInteger(result.revision)) {
+        await this.writeHubState({ revision: result.revision, repo: hub.repo, baseUrl: hub.baseUrl, deviceId: this.deviceId })
+      }
+      return result
+    }
+
+    try {
+      return { ...(await attempt(baseRevision)), tokenSource: token?.source ?? null }
+    } catch (error) {
+      // Another device committed first: take the server's revision and re-apply
+      // our file table on top of it, as the hub contract prescribes.
+      const conflict = error && (error.status === 409 || error.code === 'stale-revision')
+      if (!conflict) throw error
+      const fresh = await client.manifest(undefined)
+      const revision = Number.isInteger(fresh?.revision) ? fresh.revision : undefined
+      if (revision === undefined) throw error
+      await this.writeHubState({ revision, repo: hub.repo, baseUrl: hub.baseUrl, deviceId: this.deviceId })
+      const retried = await attempt(revision)
+      return { ...retried, conflict: true, tokenSource: token?.source ?? null }
+    }
   }
 
   static get editableFields() {

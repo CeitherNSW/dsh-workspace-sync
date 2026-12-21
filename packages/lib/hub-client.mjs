@@ -153,13 +153,22 @@ export class HubClient {
  *
  * @returns {Promise<{ pushed: boolean, revision: number|null, uploaded: number, missing: number, error?: string }>}
  */
-export async function hubPush({ client, state, deviceId, baseRevision, message, readBlob, signal }) {
-  const files = Object.entries(state.files).map(([path, entry]) => ({
+/**
+ * The hub's manifest contract types `mtimeMs` as an integer, while
+ * `fs.stat()` reports a float. Normalize before sending so a real harness
+ * home (which is all float mtimes) is accepted instead of rejected with 400.
+ */
+function manifestEntry(path, entry) {
+  return {
     path,
     hash: entry.hash,
-    size: entry.size,
-    mtimeMs: entry.mtimeMs,
-  }))
+    size: Math.round(Number(entry.size) || 0),
+    mtimeMs: Math.round(Number(entry.mtimeMs) || 0),
+  }
+}
+
+export async function hubPush({ client, state, deviceId, baseRevision, message, readBlob, deleted = [], signal }) {
+  const files = Object.entries(state.files).map(([path, entry]) => manifestEntry(path, entry))
   const planned = await client.plan(deviceId, files, signal)
   const needed = new Set(planned.missing ?? [])
   let uploaded = 0
@@ -171,7 +180,15 @@ export async function hubPush({ client, state, deviceId, baseRevision, message, 
     uploaded += 1
   }
   const result = await client.commit(
-    { deviceId, baseRevision: baseRevision ?? 0, message, files, deleted: [] },
+    {
+      deviceId,
+      baseRevision: baseRevision ?? 0,
+      message,
+      files,
+      // Only paths this device previously mirrored are removed; the hub applies
+      // `deleted` on top of its table, so a shared repo keeps other devices' files.
+      deleted: Array.isArray(deleted) ? deleted : [],
+    },
     signal,
   )
   return {

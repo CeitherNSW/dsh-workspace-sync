@@ -11,7 +11,7 @@ repository.
 | `ctx.provide('workspaceSync', …)` | `packages/index.js` | One implementation shared by the agent tool and the HTTP routes. |
 | `ctx.tools.register(...)` | `packages/index.js` | Raw JSON-Schema `ToolDefinition`; no schema library dependency. |
 | `ctx.on('session/event', …, { global: true })` | `packages/index.js` | Debounced automatic push after `turn/end`. |
-| `ctx.webServer.register(...)` | `packages/index.js` | Same-origin status/sync routes for the Client half. |
+| `ctx.webServer.register(...)` | `packages/lib/routes.mjs` | Same-origin status, sync and config routes for the Client half. |
 | `ctx.get('credentials')` | `packages/lib/sync-service.mjs` | Per-operation token resolution; never cached. |
 | `ctx.slots.inject` / `ctx.slots.register` | `packages/client.js` | `conversation.composer.dock` and `settings.section` seats. |
 | `ctx.locale.register` | `packages/client.js` | UI strings for `en` and `zh`. |
@@ -66,8 +66,12 @@ user's own `cordis.patch.yml` layer can override the row by id.
 
 - One-way: `~/.dsh` → working tree → remote. The remote is never applied back.
 - The working tree is **derived data**. When a rebase conflicts, it is
-  regenerated from the remote and recommitted rather than merged, so a conflict
-  can never produce a corrupt mirror.
+  reset to the remote and then rebuilt from this machine's own harness home
+  before being recommitted (the `regenerate` hook), so a conflict can never
+  produce a corrupt or empty mirror.
+- Deletion is device-owned: a machine only removes paths its own manifest says
+  it previously mirrored, and that manifest is kept out of git. A shared branch
+  therefore cannot lose another machine's files.
 - File identity is the SHA-256 in the manifest, so an unchanged file is not
   rewritten or re-uploaded.
 - Commits carry an explicit per-commit identity (`git -c user.name=…`); no

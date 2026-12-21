@@ -37,6 +37,11 @@ written to disk, and redacted from logs.
 Needed when machines may not hold a repository token, or when a proxy blocks
 git over HTTPS. It is a small dependency-free Node service:
 
+> **Status.** The plugin's `hub` transport publishes to the hub (plan → upload →
+> commit) and the reference server is implemented and tested. The hub's
+> fetch/download half is in the contract for other clients, but the plugin does
+> not pull from the hub yet — restoring a machine is a manual copy today.
+
 - **Runtime:** Node.js ≥ 20 (or the bundled `server/Dockerfile` image)
 - **RAM:** ~64 MB + roughly the size of the largest single file
 - **Disk:** content-addressed blobs; only deltas are uploaded, but plan for
@@ -179,8 +184,12 @@ test/                     tests for the sync core and git adapter
 ## 5. Tests
 
 ```sh
-node --test test/ server/test/
+node --test 'test/*.test.mjs' 'test/plugin/*.test.mjs' 'server/test/*.test.mjs'
 ```
+
+`node --test` with no arguments also discovers all three locations. The tool
+schema and metadata checks additionally run against the live harness when
+`DSH_INSTALL_DIR` points at an installation.
 
 ## 6. Security notes
 
@@ -192,6 +201,32 @@ node --test test/ server/test/
 - The mutating HTTP routes require an owner Peer plus a guard header, and a
   stored token is never echoed back to the page.
 - The hub refuses to start without a token file and binds loopback by default.
+
+## 7. Restoring on a new machine
+
+The plugin **pushes only** — it never writes a remote mirror back into `~/.dsh`.
+To bring a fresh machine up to date, clone the mirror branch and copy its data
+over once; the plugin keeps it current from there.
+
+```sh
+# 1. clone the mirror branch (`main` holds the plugin source, `sync` the mirror)
+git clone --branch sync git@github.com:<you>/dsh-workspace-sync.git dsh-sync
+
+# 2. keep the old harness home, then copy the mirror into place
+mv ~/.dsh ~/.dsh.before-restore
+mkdir -p ~/.dsh
+cp -a dsh-sync/data/. ~/.dsh/
+```
+
+`.credentials.yaml` is excluded from the mirror by design, so re-enter tokens on
+the new machine through **Settings → Workspace sync** (or the harness credential
+UI). `dsh-runtimes/**`, `attachments/**` and `node_modules/**` are excluded too:
+the harness re-downloads toolchains, and you reinstall plugins — the profile's
+`package.json` and lockfile *are* mirrored for that.
+
+One caveat: the restored profile lists `dsh-workspace-sync` as a `link:` to the
+old machine's path. Install the bundle again from its current location so the
+plugin manager rewrites that link.
 
 ## License
 

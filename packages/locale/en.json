@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Workspace sync",
-    "description": "Mirrors the DeepSeek Harness home directory into a git working tree and pushes it to a credentialed remote, so sessions, settings and plugins follow you between machines. Ships an optional self-hosted sync hub for machines that cannot reach a git remote.",
+    "description": "Mirrors the DeepSeek Harness home directory into a git working tree and pushes it to a credentialed remote, so sessions, settings and installed plugins can be moved between machines and restored by cloning the mirror branch. Ships an optional self-hosted sync hub for machines that cannot reach a git remote.",
     "detail": "docs/DETAIL.md"
   }
 }

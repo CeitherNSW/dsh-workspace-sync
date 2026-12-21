@@ -13,16 +13,20 @@ git remote (or the optional sync hub) that you configure.
 1. **Scan** — walks the harness home, hashes every file (SHA-256), and applies
    the ignore list.
 2. **Mirror** — copies new and changed files into the working tree
-   (`~/.dsh-workspace-sync/data`) and deletes mirror files that no longer
-   exist at the source. A manifest under `~/.dsh-workspace-sync/.dsh-sync/`
-   records the hashes, so an unchanged file is never rewritten.
+   (`~/.dsh-workspace-sync/data`) and removes files **this device previously
+   mirrored** that no longer exist at the source. A manifest under
+   `~/.dsh-workspace-sync/.dsh-sync/` records the hashes, so an unchanged file
+   is never rewritten. The manifest is device-local (kept out of git), so
+   another machine's files are never deleted.
 3. **Publish** — commits the change (`sync <device> <time> (<reason>)`) and
    pushes it. When another machine pushed first, the local commit is rebased on
-   top; if that conflicts, the working tree is regenerated from the remote and
-   recommitted, because the mirror is derived data.
+   top; if that conflicts, the working tree is rebuilt from **this machine's
+   own harness home** and recommitted, because the mirror is derived data.
 
 Nothing is ever deleted from the harness home by this plugin: synchronization is
-one-way, `~/.dsh` → git.
+one-way, `~/.dsh` → git. It **pushes**; it does not pull a remote mirror back
+into `~/.dsh`. To restore on a new machine see [Restoring on a new
+machine](#restoring-on-a-new-machine).
 
 ## Transports
 
@@ -34,7 +38,11 @@ one-way, `~/.dsh` → git.
 The **hub** transport talks to the small self-hosted service in
 [`server/`](../../server) using the contract in [HUB-API.md](../../docs/HUB-API.md).
 It is content-addressed: only blobs the server is missing are uploaded. The
-reference server is dependency-free and can run on any small host.
+reference server is dependency-free and can run on any small host. The plugin
+uses the hub for **publishing** (plan → upload → commit, remembering the
+returned revision and retrying a stale-revision conflict); the hub's
+fetch/download half exists in the contract and server but is not yet consumed
+by the plugin — restoring a machine from the hub is manual today.
 
 ## Required remote repository
 
@@ -84,7 +92,7 @@ The row is inserted by this bundle and can be overridden from the user's own
 | `authorName` / `authorEmail` | `DSH Workspace Sync` | Commit identity, passed per-commit only. |
 | `gitCredentialRef` | `dsh-workspace-sync/git-token` | Credential record read at each operation. |
 | `tokenEnv` | `DSH_SYNC_GIT_TOKEN` | Ambient fallback used when the record is absent. |
-| `httpRoute` | `true` | Register the same-origin status route used by the UI. |
+| `httpRoute` | `true` | Register the three same-origin routes the UI uses (status, sync, config). |
 
 ## Default ignore list
 
@@ -114,6 +122,43 @@ harness itself. Add any of them back deliberately if you want them mirrored.
   cross-site request cannot trigger a push.
 - Synchronization is one-way; nothing in the remote can modify the local
   harness home.
+
+## Restoring on a new machine
+
+The plugin pushes; it does not pull. To bring a fresh machine up to date, copy
+the mirror back by hand once — the plugin then keeps it current from there:
+
+```sh
+# 1. clone the mirror branch (not `main`, which holds the plugin source)
+git clone --branch sync git@github.com:<you>/dsh-workspace-sync.git dsh-sync
+
+# 2. back up any existing harness home first
+mv ~/.dsh ~/.dsh.before-restore
+mkdir -p ~/.dsh
+
+# 3. copy the mirrored data over, keeping the new machine's secrets
+cp -a dsh-sync/data/. ~/.dsh/
+#    do NOT copy `.credentials.yaml` from git — it is excluded on purpose;
+#    re-enter the tokens on the new machine (Settings → Workspace sync, or the
+#    harness credential UI).
+
+# 4. start DeepSeek Harness and check Settings → Workspace sync
+```
+
+Notes:
+
+- `dsh-runtimes/**`, `attachments/**` and `node_modules/**` are excluded by
+  default, so they are not restored. The harness re-downloads toolchains on
+  demand; reinstall plugins with your package manager or **Plugins → Add
+  plugin** (the profile's `package.json` and `pnpm-lock.yaml` are mirrored).
+- The mirror holds a profile whose plugin list includes `dsh-workspace-sync`
+  itself as a `link:` to the old machine's path. After restoring, install the
+  bundle again from its current location and let the plugin manager rewrite
+  that link — otherwise the row will point at a missing directory.
+- Because the mirror is three-way-safe only per device: a restored machine
+  starts with the manifest it copied, so it treats those paths as its own and
+  will delete files it later removes locally. That is the intended mirror
+  behaviour.
 
 ## Agent tool
 
