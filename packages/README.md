@@ -36,7 +36,7 @@ machine](#restoring-on-a-new-machine).
 | `hub` | machines must not hold a repository token, or the payload is large | `hub.baseUrl`, `hub.repo`, `hub.tokenRef` |
 
 The **hub** transport talks to the small self-hosted service in
-[`server/`](../../server) using the contract in [HUB-API.md](../../docs/HUB-API.md).
+[`server/`](../server) using the contract in [HUB-API.md](../docs/HUB-API.md).
 It is content-addressed: only blobs the server is missing are uploaded. The
 reference server is dependency-free and can run on any small host. The plugin
 uses the hub for **publishing** (plan → upload → commit, remembering the
